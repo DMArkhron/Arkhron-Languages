@@ -4,6 +4,10 @@
 
 Fale em Dracônico, Élfico ou nos idiomas do seu mundo. Quem conhece o idioma lê a mensagem. Quem não conhece vê runas.
 
+## ✨ Por que usar?
+
+Use os idiomas das fichas para que uma conversa, um bilhete no diário ou uma fala na cena seja legível para os personagens que conhecem aquele idioma.
+
 ## 🎯 Principais recursos
 
 - 💬 **Chat** — Escolha o idioma no seletor acima da caixa de texto. O módulo lê a ficha de cada personagem e decide quem entende.
@@ -18,7 +22,10 @@ Fale em Dracônico, Élfico ou nos idiomas do seu mundo. Quem conhece o idioma l
 
 ## ⚙️ Compatibilidade
 
-Foundry VTT V13 e V14.
+| Requisito | Versão |
+| --- | --- |
+| Foundry VTT | V13 e V14 (faixa declarada no manifesto) |
+| Arkhron — Languages | 0.5.0 |
 
 | Sistema | De onde vêm os idiomas |
 | --- | --- |
@@ -34,8 +41,9 @@ Em outros sistemas, o módulo tenta uma leitura genérica.
 ## 📦 Instalação
 
 1. Na tela inicial do Foundry, abra **Módulos Adicionais → Instalar Módulo**.
-2. Cole a URL abaixo no campo **Manifest URL** e clique em **Instalar**.
-3. Abra o mundo e ative o módulo em **Gerenciar Módulos**.
+2. Cole o endereço abaixo no campo **Manifest URL**.
+3. Clique em **Instalar** e aguarde o download.
+4. Abra o mundo e ative o **Arkhron — Languages** em **Gerenciar Módulos**.
 
 ```text
 https://github.com/DMArkhron/Arkhron-Languages/releases/latest/download/module.json
@@ -43,7 +51,10 @@ https://github.com/DMArkhron/Arkhron-Languages/releases/latest/download/module.j
 
 ### Instalação manual
 
-Baixe o [ZIP da release v0.5.0](https://github.com/DMArkhron/Arkhron-Languages/releases/download/v0.5.0/module.zip). Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-languages`, de modo que o manifesto fique em `Data/modules/arkhron-languages/module.json`.
+1. Baixe o [ZIP da versão 0.5.0](https://github.com/DMArkhron/Arkhron-Languages/releases/download/v0.5.0/module.zip).
+2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-languages`.
+3. Confira se o manifesto está em `Data/modules/arkhron-languages/module.json`.
+4. Abra o Foundry e ative o módulo no mundo.
 
 ## 🎮 Primeiros passos
 
@@ -69,9 +80,18 @@ Hooks.once("arkhronLanguages.init", (api) => {
 });
 ```
 
+## 🔄 Atualizações
+
+Use **Atualizar** em **Módulos Adicionais** na tela inicial do Foundry. Consulte as notas na [página de releases](https://github.com/DMArkhron/Arkhron-Languages/releases).
+
 ## 🐛 Problemas e sugestões
 
-Abra uma [**Issue**](https://github.com/DMArkhron/Arkhron-Languages/issues) com as versões do Foundry, do sistema e do módulo, os passos para reproduzir o problema e, se possível, uma captura de tela ou mensagem do console.
+Abra uma [**Issue**](https://github.com/DMArkhron/Arkhron-Languages/issues) e inclua, quando possível, as seguintes informações.
+
+- As versões do Foundry, do sistema de jogo e do módulo.
+- Os passos para reproduzir o problema.
+- Uma captura de tela ou mensagem do console.
+- Os outros módulos ativos no mundo.
 
 ## 👤 Créditos e licença
 
