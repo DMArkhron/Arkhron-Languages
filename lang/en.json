@@ -1,0 +1,201 @@
+{
+	"ARKHRON_LANG": {
+		"SheetCategory": "World Languages",
+		"PolyglotActive": "Arkhron - Languages: Polyglot is also active. Disable one of them, because both change the same messages.",
+		"GMCharacter": "Arkhron - Languages: your Gamemaster user has an assigned character, so the language list only shows theirs. Remove it in User Configuration to see every language.",
+		"Rng": {
+			"default": "Fixed",
+			"unique": "Unique",
+			"none": "Cipher"
+		},
+		"Picker": {
+			"speaking": "Speaking in {language}",
+			"disabled": "Languages off",
+			"hintDisable": "Click to choose the language. Right-click turns it off.",
+			"hintEnable": "Right-click to turn languages on",
+			"search": "Search language",
+			"known": "Known by players",
+			"unknown": "Unknown to players",
+			"empty": "No language found"
+		},
+		"Chat": {
+			"TranslatedFrom": "Translated from {language}",
+			"Translated": "Translation",
+			"UnknownLanguage": "Unknown language"
+		},
+		"Journal": {
+			"Menu": "Languages",
+			"ToggleRunes": "Toggle runes"
+		},
+		"Config": {
+			"menuName": "Languages and alphabets",
+			"menuLabel": "Configure languages",
+			"menuHint": "D&D languages, your world's own languages, alphabets, chat and journals.",
+			"title": "Arkhron - Languages",
+			"tabs": {
+				"languages": "Languages",
+				"alphabets": "Alphabets",
+				"rules": "Rules and magic",
+				"chat": "Chat",
+				"journal": "Journals"
+			},
+			"customTitle": "Your world's languages",
+			"customHint": "They appear on the character sheet, under World Languages, so you can mark who speaks them.",
+			"systemTitle": "System and sheet languages",
+			"name": "Language name",
+			"namePlaceholder": "E.g. Etharic",
+			"remove": "Remove language",
+			"duplicate": "The language \"{name}\" already exists and was not added.",
+			"fontsTitle": "Adjust each alphabet",
+			"fontsHint": "To use your own font, add the file in Game Settings > Configure Fonts. It will show up in this list.",
+			"size": "Size %",
+			"alphabetic": "Letters only",
+			"logographic": "Logograms",
+			"journalHint": "In a journal editor, select the text and use the Format > Languages menu. Those who cannot read the language see runes.",
+			"save": "Save",
+			"saved": "Language settings saved.",
+			"reset": "Restore defaults",
+			"resetText": "Reset alphabets, modes and options? Your world's languages are kept.",
+			"customHintSkill": "To let a character speak one, create a skill on the sheet with this name, for example: Language (Etharic). Existing language skills are found automatically.",
+			"new": "New",
+			"customEmpty": "None yet. Use New to create a language of your own.",
+			"unnamed": "Unnamed",
+			"standard": "Use default",
+			"mode": "How to scramble",
+			"alphabet": "Alphabet",
+			"try": "Write a phrase to try it out",
+			"phrase": "The dragon is awake. Run!",
+			"modeHint": {
+				"default": "The same phrase always gives the same runes.",
+				"unique": "The runes change every message.",
+				"none": "Each letter always becomes the same rune. It can be deciphered."
+			},
+			"searchFont": "Search alphabet",
+			"dirty": "There are unsaved changes",
+			"viewers": {
+				"knows": "Those who know the language see",
+				"unknown": "Those who don't know it see",
+				"gm": "The Gamemaster sees"
+			},
+			"journalBefore": "Carved on the wall:",
+			"off": "Off"
+		},
+		"Settings": {
+			"defaultLanguage": {
+				"name": "Default language",
+				"hint": "Language selected when the chat opens. Its messages look normal to those who know it. Blank: Common."
+			},
+			"userDefaultLanguage": {
+				"name": "My default language",
+				"hint": "Name of the language you want to use by default. Blank: the world default."
+			},
+			"replaceLanguages": {
+				"name": "Remove system languages",
+				"hint": "Keeps only your world's languages on the sheet and in chat."
+			},
+			"omniglot": {
+				"name": "Language that grants all",
+				"hint": "Free name. Whoever has it on their sheet speaks and understands every language."
+			},
+			"comprehendLanguages": {
+				"name": "Comprehend Languages language",
+				"hint": "Free name. Whoever has it on their sheet understands every language, but doesn't speak them."
+			},
+			"truespeech": {
+				"name": "Tongues language",
+				"hint": "Free name. Whoever has it understands everything spoken, and everyone understands what is said in it."
+			},
+			"specialLanguage": {
+				"name": "Language for \"those it knew in life\"",
+				"hint": "Used by undead and constructs whose sheet has that text. Blank: the default language."
+			},
+			"RuneRegex": {
+				"name": "Keep punctuation",
+				"hint": "Scrambles only letters and numbers. Some alphabets may show a square instead of punctuation."
+			},
+			"exportFonts": {
+				"name": "Use alphabets in Foundry",
+				"hint": "Makes the alphabets available in drawing tools and the text editor."
+			},
+			"enableChatFeatures": {
+				"name": "Enable in chat",
+				"hint": "Language selector, scrambled messages and speech bubbles."
+			},
+			"displayTranslated": {
+				"name": "Show runes and translation",
+				"hint": "Those who understand see the runes and the translation below. Off: only the normal text."
+			},
+			"hideTranslation": {
+				"name": "Hide indicators from players",
+				"hint": "Players don't see the globe or the language name."
+			},
+			"runifyGM": {
+				"name": "Scramble for the Gamemaster",
+				"hint": "The Gamemaster sees what the selected token sees. Click the globe to reveal a message."
+			},
+			"oocMode": {
+				"name": "Out-of-character messages",
+				"hint": "Who can use languages when speaking without a token or character.",
+				"all": "Everyone",
+				"gm": "Gamemaster only",
+				"players": "Players only",
+				"none": "Nobody"
+			},
+			"IgnoreJournalFontSize": {
+				"name": "Use normal text size",
+				"hint": "Runes match the size of the surrounding text."
+			},
+			"JournalHighlightColor": {
+				"name": "Highlight color",
+				"hint": "Background color of passages in another language."
+			},
+			"JournalHighlight": {
+				"name": "Highlight opacity (%)",
+				"hint": "0 removes the highlight."
+			},
+			"minimumSkill": {
+				"name": "Minimum skill value",
+				"hint": "Below this value in the language skill, the character doesn't understand it. The native language always counts. 0 accepts any value."
+			},
+			"languageStat": {
+				"name": "Language Additional Stat",
+				"hint": "Optional. Key of a Savage Worlds Additional Stat with languages separated by commas. Language skills still count."
+			}
+		},
+		"Tour": {
+			"title": "Meet Arkhron - Languages",
+			"desc": "How to speak other languages in chat and who can read them.",
+			"start": {
+				"title": "Welcome",
+				"content": "In a few steps, see how to speak another language and what each player sees."
+			},
+			"picker": {
+				"title": "Language selector",
+				"content": "Click to choose which language to speak. The list shows a sample of the runes. With a token selected, its sheet's languages apply."
+			},
+			"dots": {
+				"title": "Who understands",
+				"content": "For the Gamemaster, each colored dot beside a language is a player who understands it. Hover to see with which character."
+			},
+			"toggle": {
+				"title": "On and off",
+				"content": "Right-click turns languages off, and you speak normally again."
+			},
+			"message": {
+				"title": "The message",
+				"content": "Those who don't know the language only see runes. Those who do also see the translation."
+			},
+			"globe": {
+				"title": "The globe",
+				"content": "Green: knows the language. Blue: understands through magic. Red: doesn't understand."
+			},
+			"end": {
+				"title": "Player character",
+				"content": "Each player needs a character selected in User Configuration. The module reads languages from that sheet."
+			},
+			"sample": "The dragon is awake. Run!"
+		},
+		"T20LanguagesOff": "Arkhron - Languages: languages are turned off on the Tormenta20 sheet. Enable the Languages option in the system settings to be able to mark them.",
+		"TableLanguage": "Table language"
+	}
+}

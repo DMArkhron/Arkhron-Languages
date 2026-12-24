@@ -1,0 +1,67 @@
+{
+  "id": "arkhron-languages",
+  "title": "Arkhron - Languages",
+  "description": "Speak Draconic, Elvish or the languages of your own world: those who know the language read the message, everyone else sees runes. Chat, speech bubbles and journals, for D&D 5e, Pathfinder 1e and 2e, Tormenta20, Call of Cthulhu 7e and Savage Worlds.",
+  "version": "0.5.0",
+  "authors": [
+    {
+      "name": "DM Arkhron",
+      "url": "https://github.com/DMArkhron"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/fonts.css",
+    "styles/arkhron-languages.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    },
+    {
+      "lang": "it",
+      "name": "Italiano",
+      "path": "lang/it.json"
+    },
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    }
+  ],
+  "license": "LICENSE",
+  "readme": "https://github.com/DMArkhron/Arkhron-Languages#readme",
+  "bugs": "https://github.com/DMArkhron/Arkhron-Languages/issues",
+  "changelog": "https://github.com/DMArkhron/Arkhron-Languages/releases",
+  "url": "https://github.com/DMArkhron/Arkhron-Languages",
+  "manifest": "https://github.com/DMArkhron/Arkhron-Languages/releases/latest/download/module.json",
+  "download": "https://github.com/DMArkhron/Arkhron-Languages/releases/download/v0.5.0/module.zip"
+}

@@ -1,0 +1,37 @@
+# 🗣️ Arkhron — Languages — Foundry VTT
+
+[Português (Brasil)](README.md) · [English](README-EN.md) · [Español](README-ES.md) · [Русский](README-RU.md) · [Deutsch](README-DE.md) · [Français](README-FR.md) · [Italiano](README-IT.md)
+
+Parla in Draconico, Elfico o nelle lingue del tuo mondo. Chi conosce la lingua legge il messaggio. Gli altri vedono rune.
+
+## 🎯 Funzioni
+
+- Selettore di lingua in chat, in base alla scheda di ogni personaggio.
+- Fumetti e brani dei diari in rune.
+- Lingue tue e 30 alfabeti, più i tuoi font.
+- Modalità Cifrato, perché i giocatori decifrino le rune.
+- Interfaccia in sette lingue.
+
+## ⚙️ Compatibilità
+
+Foundry VTT V13 e V14. Sistemi: D&D 5e, Pathfinder 1e, Pathfinder 2e, Tormenta20, Call of Cthulhu 7e, Savage Worlds. In Tormenta20, attiva le **lingue** nelle impostazioni del sistema. Call of Cthulhu e Savage Worlds usano abilità di lingua, come Lingua (Latino).
+
+## 📦 Installazione
+
+In Foundry, apri l'installazione dei moduli e incolla questo URL in **Manifest URL**:
+
+```text
+https://github.com/DMArkhron/Arkhron-Languages/releases/latest/download/module.json
+```
+
+## 🎮 Primi passi
+
+Ogni giocatore deve avere un personaggio scelto nella configurazione utente. In chat, clicca sul selettore per scegliere la lingua; il clic destro la attiva o disattiva. Apri **Configura le lingue** nelle impostazioni del modulo per cambiare alfabeti e creare lingue.
+
+## ⚠️ Avvertenze
+
+Non usarlo insieme a Polyglot. Il testo originale viene inviato a tutti i giocatori ed è solo nascosto sullo schermo: chi ha competenze tecniche può leggerlo nella console del browser.
+
+## 👤 Crediti e licenza
+
+Sviluppato da DM Arkhron. Basato sul codice di [Polyglot](https://github.com/mclemente/fvtt-module-polyglot) di Matheus Clemente, che deriva da PolyGlot di KaKaRoTo. Codice con [licenza MIT](LICENSE). I font hanno licenze proprie: vedi [fonts/LICENSES.md](fonts/LICENSES.md).

@@ -1,0 +1,201 @@
+{
+	"ARKHRON_LANG": {
+		"SheetCategory": "Langues du monde",
+		"PolyglotActive": "Arkhron - Languages : Polyglot est aussi actif. Désactivez l'un des deux, car ils modifient les mêmes messages.",
+		"GMCharacter": "Arkhron - Languages : un personnage est attribué à votre utilisateur MJ, la liste n'affiche donc que ses langues. Retirez-le dans la configuration de l'utilisateur pour toutes les voir.",
+		"Rng": {
+			"default": "Fixe",
+			"unique": "Unique",
+			"none": "Chiffré"
+		},
+		"Picker": {
+			"speaking": "Parle en {language}",
+			"disabled": "Langues désactivées",
+			"hintDisable": "Cliquez pour choisir la langue. Un clic droit la désactive.",
+			"hintEnable": "Clic droit pour activer les langues",
+			"search": "Rechercher une langue",
+			"known": "Connues des joueurs",
+			"unknown": "Inconnues des joueurs",
+			"empty": "Aucune langue trouvée"
+		},
+		"Chat": {
+			"TranslatedFrom": "Traduit de la langue {language}",
+			"Translated": "Traduction",
+			"UnknownLanguage": "Langue inconnue"
+		},
+		"Journal": {
+			"Menu": "Langues",
+			"ToggleRunes": "Afficher ou masquer les runes"
+		},
+		"Config": {
+			"menuName": "Langues et alphabets",
+			"menuLabel": "Configurer les langues",
+			"menuHint": "Langues du système, langues propres à votre monde, alphabets, chat et journaux.",
+			"title": "Arkhron - Languages",
+			"tabs": {
+				"languages": "Langues",
+				"alphabets": "Alphabets",
+				"rules": "Règles et magie",
+				"chat": "Chat",
+				"journal": "Journaux"
+			},
+			"customTitle": "Langues de votre monde",
+			"customHint": "Elles apparaissent sur la fiche du personnage, dans Langues du monde, pour indiquer qui les parle.",
+			"systemTitle": "Langues du système et des fiches",
+			"name": "Nom de la langue",
+			"namePlaceholder": "Ex. : étharique",
+			"remove": "Retirer la langue",
+			"duplicate": "La langue « {name} » existe déjà et n'a pas été ajoutée.",
+			"fontsTitle": "Réglage de chaque alphabet",
+			"fontsHint": "Pour utiliser votre propre police, ajoutez le fichier dans Paramètres du jeu > Configurer les polices. Elle apparaîtra dans cette liste.",
+			"size": "Taille %",
+			"alphabetic": "Lettres seules",
+			"logographic": "Idéogrammes",
+			"journalHint": "Dans l'éditeur d'un journal, sélectionnez le texte et utilisez le menu Format > Langues. Ceux qui ne lisent pas la langue voient des runes.",
+			"save": "Enregistrer",
+			"saved": "Configuration des langues enregistrée.",
+			"reset": "Rétablir les valeurs",
+			"resetText": "Réinitialiser les alphabets, les modes et les options ? Les langues de votre monde sont conservées.",
+			"customHintSkill": "Pour qu'un personnage en parle une, créez sur la fiche une compétence portant ce nom, par exemple : Langue (étharique). Les compétences de langue existantes sont trouvées automatiquement.",
+			"new": "Nouvelle",
+			"customEmpty": "Aucune pour l'instant. Utilisez Nouvelle pour créer votre propre langue.",
+			"unnamed": "Sans nom",
+			"standard": "Valeur par défaut",
+			"mode": "Comment brouiller",
+			"alphabet": "Alphabet",
+			"try": "Écrivez une phrase pour essayer",
+			"phrase": "Le dragon s'est réveillé. Fuyez !",
+			"modeHint": {
+				"default": "La même phrase donne toujours les mêmes runes.",
+				"unique": "Les runes changent à chaque message.",
+				"none": "Chaque lettre devient toujours la même rune. On peut la déchiffrer."
+			},
+			"searchFont": "Rechercher un alphabet",
+			"dirty": "Des modifications ne sont pas enregistrées",
+			"viewers": {
+				"knows": "Ceux qui connaissent la langue voient",
+				"unknown": "Ceux qui ne la connaissent pas voient",
+				"gm": "Le MJ voit"
+			},
+			"journalBefore": "Gravé sur le mur :",
+			"off": "Désactivé"
+		},
+		"Settings": {
+			"defaultLanguage": {
+				"name": "Langue par défaut",
+				"hint": "Langue choisie à l'ouverture du chat. Ses messages sont normaux pour ceux qui la connaissent. Vide : commun."
+			},
+			"userDefaultLanguage": {
+				"name": "Ma langue par défaut",
+				"hint": "Nom de la langue à utiliser par défaut. Vide : celle du monde."
+			},
+			"replaceLanguages": {
+				"name": "Retirer les langues du système",
+				"hint": "Ne garde sur la fiche et dans le chat que les langues de votre monde."
+			},
+			"omniglot": {
+				"name": "Langue qui les accorde toutes",
+				"hint": "Nom libre. Celui qui l'a sur sa fiche parle et comprend toutes les langues."
+			},
+			"comprehendLanguages": {
+				"name": "Langue de Compréhension des langues",
+				"hint": "Nom libre. Celui qui l'a sur sa fiche comprend toutes les langues, mais ne les parle pas."
+			},
+			"truespeech": {
+				"name": "Langue du sort Don des langues",
+				"hint": "Nom libre. Celui qui l'a comprend tout ce qui est dit, et tous comprennent ce qui est dit dans cette langue."
+			},
+			"specialLanguage": {
+				"name": "Langue de « celles qu'il connaissait de son vivant »",
+				"hint": "Pour les morts-vivants et créatures artificielles dont la fiche contient ce texte. Vide : la langue par défaut."
+			},
+			"RuneRegex": {
+				"name": "Garder la ponctuation",
+				"hint": "Ne brouille que les lettres et les chiffres. Certains alphabets peuvent afficher un carré à la place de la ponctuation."
+			},
+			"exportFonts": {
+				"name": "Utiliser les alphabets dans Foundry",
+				"hint": "Rend les alphabets disponibles dans les outils de dessin et l'éditeur de texte."
+			},
+			"enableChatFeatures": {
+				"name": "Activer dans le chat",
+				"hint": "Sélecteur de langue, messages brouillés et bulles."
+			},
+			"displayTranslated": {
+				"name": "Afficher les runes et la traduction",
+				"hint": "Ceux qui comprennent voient les runes et, dessous, la traduction. Désactivé : seulement le texte normal."
+			},
+			"hideTranslation": {
+				"name": "Masquer les indicateurs aux joueurs",
+				"hint": "Les joueurs ne voient ni le globe ni le nom de la langue."
+			},
+			"runifyGM": {
+				"name": "Brouiller aussi pour le MJ",
+				"hint": "Le MJ voit ce que voit le token sélectionné. Cliquez sur le globe pour révéler un message."
+			},
+			"oocMode": {
+				"name": "Messages hors personnage",
+				"hint": "Qui peut utiliser les langues en parlant sans token ni personnage.",
+				"all": "Tout le monde",
+				"gm": "Seulement le MJ",
+				"players": "Seulement les joueurs",
+				"none": "Personne"
+			},
+			"IgnoreJournalFontSize": {
+				"name": "Taille de texte normale",
+				"hint": "Les runes ont la taille du texte qui les entoure."
+			},
+			"JournalHighlightColor": {
+				"name": "Couleur du surlignage",
+				"hint": "Couleur de fond des passages dans une autre langue."
+			},
+			"JournalHighlight": {
+				"name": "Opacité du surlignage (%)",
+				"hint": "0 retire le surlignage."
+			},
+			"minimumSkill": {
+				"name": "Valeur minimale de la compétence",
+				"hint": "Sous cette valeur dans la compétence de langue, le personnage ne la comprend pas. La langue maternelle compte toujours. 0 accepte toute valeur."
+			},
+			"languageStat": {
+				"name": "Statistique supplémentaire de langues",
+				"hint": "Facultatif. Clé d'une statistique supplémentaire de Savage Worlds contenant les langues séparées par des virgules. Les compétences de langue comptent toujours."
+			}
+		},
+		"Tour": {
+			"title": "Découvrir Arkhron - Languages",
+			"desc": "Comment parler d'autres langues dans le chat et qui peut les lire.",
+			"start": {
+				"title": "Bienvenue",
+				"content": "En quelques étapes, voyez comment parler une autre langue et ce que voit chaque joueur."
+			},
+			"picker": {
+				"title": "Sélecteur de langue",
+				"content": "Cliquez pour choisir la langue à parler. La liste montre un échantillon des runes. Avec un token sélectionné, ce sont les langues de sa fiche."
+			},
+			"dots": {
+				"title": "Qui comprend",
+				"content": "Pour le MJ, chaque point de couleur à côté d'une langue est un joueur qui la comprend. Survolez-le pour voir avec quel personnage."
+			},
+			"toggle": {
+				"title": "Activer et désactiver",
+				"content": "Le clic droit désactive les langues, et vous parlez de nouveau normalement."
+			},
+			"message": {
+				"title": "Le message",
+				"content": "Ceux qui ne connaissent pas la langue ne voient que des runes. Les autres voient aussi la traduction."
+			},
+			"globe": {
+				"title": "Le globe",
+				"content": "Vert : connaît la langue. Bleu : la comprend par magie. Rouge : ne la comprend pas."
+			},
+			"end": {
+				"title": "Personnage du joueur",
+				"content": "Chaque joueur doit avoir un personnage choisi dans la configuration de l'utilisateur. Le module lit les langues sur cette fiche."
+			},
+			"sample": "Le dragon s'est réveillé. Fuyez !"
+		},
+		"T20LanguagesOff": "Arkhron - Languages : les langues sont désactivées sur la fiche de Tormenta20. Activez l'option Langues dans les paramètres du système pour pouvoir les cocher.",
+		"TableLanguage": "Langue de la table"
+	}
+}

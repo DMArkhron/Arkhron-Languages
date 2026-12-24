@@ -1,0 +1,201 @@
+{
+	"ARKHRON_LANG": {
+		"SheetCategory": "Idiomas do Mundo",
+		"PolyglotActive": "Arkhron - Languages: o módulo Polyglot também está ativo. Desative um dos dois, porque ambos alteram as mesmas mensagens.",
+		"GMCharacter": "Arkhron - Languages: seu usuário de Mestre tem um personagem atribuído, então a lista de idiomas mostra só os dele. Remova o personagem na Configuração do Usuário para ver todos.",
+		"Rng": {
+			"default": "Fixo",
+			"unique": "Único",
+			"none": "Cifra"
+		},
+		"Picker": {
+			"speaking": "Falando em {language}",
+			"disabled": "Idiomas desligados",
+			"hintDisable": "Clique para escolher o idioma. Botão direito desliga.",
+			"hintEnable": "Botão direito para ligar os idiomas",
+			"search": "Buscar idioma",
+			"known": "Conhecidos pelos jogadores",
+			"unknown": "Desconhecidos pelos jogadores",
+			"empty": "Nenhum idioma encontrado"
+		},
+		"Chat": {
+			"TranslatedFrom": "Traduzido do idioma {language}",
+			"Translated": "Tradução",
+			"UnknownLanguage": "Idioma desconhecido"
+		},
+		"Journal": {
+			"Menu": "Idiomas",
+			"ToggleRunes": "Alternar runas"
+		},
+		"Config": {
+			"menuName": "Idiomas e alfabetos",
+			"menuLabel": "Configurar idiomas",
+			"menuHint": "Idiomas do D&D, idiomas próprios do seu mundo, alfabetos, chat e diários.",
+			"title": "Arkhron - Languages",
+			"tabs": {
+				"languages": "Idiomas",
+				"alphabets": "Alfabetos",
+				"rules": "Regras e magias",
+				"chat": "Chat",
+				"journal": "Diários"
+			},
+			"customTitle": "Idiomas do seu mundo",
+			"customHint": "Aparecem na ficha do personagem, na categoria Idiomas do Mundo, para você marcar quem fala.",
+			"systemTitle": "Idiomas do sistema e das fichas",
+			"name": "Nome do idioma",
+			"namePlaceholder": "Ex.: Etharico",
+			"remove": "Remover idioma",
+			"duplicate": "O idioma \"{name}\" já existe e não foi adicionado.",
+			"fontsTitle": "Ajuste de cada alfabeto",
+			"fontsHint": "Para usar uma fonte sua, adicione o arquivo em Configurações do Jogo > Configurar Fontes. Ela aparece nesta lista.",
+			"size": "Tamanho %",
+			"alphabetic": "Só letras",
+			"logographic": "Ideogramas",
+			"journalHint": "No editor de um diário, selecione o texto e use o menu Formato > Idiomas. Quem não lê o idioma vê o trecho em runas.",
+			"save": "Salvar",
+			"saved": "Configuração de idiomas salva.",
+			"reset": "Restaurar padrões",
+			"resetText": "Voltar alfabetos, modos e opções ao padrão? Os idiomas do seu mundo são mantidos.",
+			"customHintSkill": "Para um personagem falar um deles, crie na ficha uma perícia com este nome, por exemplo: Idioma (Etharico). Perícias de idioma já existentes são achadas sozinhas.",
+			"new": "Novo",
+			"customEmpty": "Nenhum ainda. Use Novo para criar um idioma só seu.",
+			"unnamed": "Sem nome",
+			"standard": "Usar padrão",
+			"mode": "Como embaralhar",
+			"alphabet": "Alfabeto",
+			"try": "Escreva uma frase para experimentar",
+			"phrase": "O dragão acordou. Fujam!",
+			"modeHint": {
+				"default": "A mesma frase sai sempre com as mesmas runas.",
+				"unique": "As runas mudam a cada mensagem.",
+				"none": "Cada letra vira sempre a mesma runa. Dá para decifrar."
+			},
+			"searchFont": "Buscar alfabeto",
+			"dirty": "Há mudanças não salvas",
+			"viewers": {
+				"knows": "Quem conhece o idioma vê",
+				"unknown": "Quem não conhece vê",
+				"gm": "O Mestre vê"
+			},
+			"journalBefore": "Na parede está gravado:",
+			"off": "Desligado"
+		},
+		"Settings": {
+			"defaultLanguage": {
+				"name": "Idioma padrão",
+				"hint": "Idioma escolhido ao abrir o chat. Mensagens nele aparecem normais para quem o conhece. Em branco: Comum."
+			},
+			"userDefaultLanguage": {
+				"name": "Meu idioma padrão",
+				"hint": "Nome do idioma que você quer usar por padrão no chat. Em branco: o padrão do mundo."
+			},
+			"replaceLanguages": {
+				"name": "Remover idiomas do sistema",
+				"hint": "Deixa na ficha e no chat apenas os idiomas do seu mundo."
+			},
+			"omniglot": {
+				"name": "Idioma que concede todos",
+				"hint": "Nome livre. Quem o tiver na ficha fala e entende todos os idiomas."
+			},
+			"comprehendLanguages": {
+				"name": "Idioma de Compreender Idiomas",
+				"hint": "Nome livre. Quem o tiver na ficha entende todos os idiomas, mas não os fala."
+			},
+			"truespeech": {
+				"name": "Idioma da magia Idiomas (Tongues)",
+				"hint": "Nome livre. Quem o tiver na ficha entende tudo o que é falado, e todos entendem o que é dito nele."
+			},
+			"specialLanguage": {
+				"name": "Idioma de \"os que conhecia em vida\"",
+				"hint": "Usado por mortos-vivos e constructos cuja ficha traz esse texto. Em branco: o idioma padrão."
+			},
+			"RuneRegex": {
+				"name": "Manter pontuação",
+				"hint": "Embaralha só letras e números. Alguns alfabetos podem mostrar um quadrado no lugar da pontuação."
+			},
+			"exportFonts": {
+				"name": "Usar alfabetos no Foundry",
+				"hint": "Libera os alfabetos nas ferramentas de desenho e no editor de texto."
+			},
+			"enableChatFeatures": {
+				"name": "Ativar no chat",
+				"hint": "Seletor de idioma, mensagens embaralhadas e balões de fala."
+			},
+			"displayTranslated": {
+				"name": "Mostrar runas e tradução",
+				"hint": "Quem entende vê as runas e, abaixo, a tradução. Desligado: vê apenas o texto normal."
+			},
+			"hideTranslation": {
+				"name": "Ocultar indicadores dos jogadores",
+				"hint": "Jogadores não veem o globo nem o nome do idioma."
+			},
+			"runifyGM": {
+				"name": "Embaralhar para o Mestre",
+				"hint": "O Mestre vê o mesmo que o token selecionado. Clique no globo para revelar uma mensagem."
+			},
+			"oocMode": {
+				"name": "Mensagens fora do personagem",
+				"hint": "Quem pode usar idiomas ao falar sem token ou personagem.",
+				"all": "Todos",
+				"gm": "Apenas o Mestre",
+				"players": "Apenas jogadores",
+				"none": "Ninguém"
+			},
+			"IgnoreJournalFontSize": {
+				"name": "Usar tamanho de letra normal",
+				"hint": "As runas ficam do tamanho do texto em volta."
+			},
+			"JournalHighlightColor": {
+				"name": "Cor do marca-texto",
+				"hint": "Cor de fundo dos trechos em outro idioma."
+			},
+			"JournalHighlight": {
+				"name": "Opacidade do marca-texto (%)",
+				"hint": "0 deixa os trechos sem destaque."
+			},
+			"minimumSkill": {
+				"name": "Valor mínimo da perícia",
+				"hint": "Quem tiver menos que isso na perícia do idioma não o entende. A língua nativa vale sempre. 0 aceita qualquer valor."
+			},
+			"languageStat": {
+				"name": "Estatística Adicional de idiomas",
+				"hint": "Opcional. Chave de uma Estatística Adicional do Savage Worlds com os idiomas separados por vírgula. As perícias de idioma continuam valendo."
+			}
+		},
+		"Tour": {
+			"title": "Conheça o Arkhron - Languages",
+			"desc": "Como falar em outros idiomas no chat e quem consegue ler.",
+			"start": {
+				"title": "Bem-vindo",
+				"content": "Em poucos passos você vê como falar em outro idioma e o que cada jogador enxerga."
+			},
+			"picker": {
+				"title": "Seletor de idioma",
+				"content": "Clique para escolher em que idioma falar. A lista mostra uma amostra das runas. Com um token selecionado, valem os idiomas da ficha dele."
+			},
+			"dots": {
+				"title": "Quem entende",
+				"content": "Para o Mestre, cada ponto colorido ao lado de um idioma é um jogador que o entende. Passe o mouse para ver com qual personagem."
+			},
+			"toggle": {
+				"title": "Ligar e desligar",
+				"content": "O botão direito desliga os idiomas, e você volta a falar normalmente."
+			},
+			"message": {
+				"title": "A mensagem",
+				"content": "Quem não conhece o idioma vê só as runas. Quem conhece vê também a tradução."
+			},
+			"globe": {
+				"title": "O globo",
+				"content": "Verde: conhece o idioma. Azul: entende por magia. Vermelho: não entende."
+			},
+			"end": {
+				"title": "Personagem do jogador",
+				"content": "Cada jogador precisa ter um personagem escolhido na Configuração do Usuário. É da ficha dele que o módulo lê os idiomas."
+			},
+			"sample": "O dragão acordou. Fujam!"
+		},
+		"T20LanguagesOff": "Arkhron - Languages: os idiomas estão desligados na ficha do Tormenta20. Ligue a opção Idiomas nas configurações do sistema para poder marcá-los.",
+		"TableLanguage": "Idioma da mesa"
+	}
+}

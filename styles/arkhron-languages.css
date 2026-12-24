@@ -1,0 +1,323 @@
+/* Arkhron - Languages: tudo com prefixo "arkh-" para não afetar o sistema nem outros módulos. */
+:root {
+	--arkh-accent: #a8812f;
+	--arkh-highlight: rgb(255 180 0 / 25%);
+}
+
+/* ---------- Seletor de idioma ---------- */
+.arkh-picker {
+	position: relative;
+	flex: 0 0 auto;
+	width: 100%;
+	margin: 0 0 4px;
+	pointer-events: auto;
+}
+
+.arkh-picker .arkh-picker-button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	height: 30px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 10px;
+	border: 1px solid color-mix(in srgb, var(--arkh-accent) 60%, transparent);
+	border-radius: 4px;
+	background: #1d1a17;
+	color: #efe6d5;
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1;
+	text-align: left;
+	cursor: pointer;
+}
+
+.arkh-picker .arkh-picker-button:hover,
+.arkh-picker .arkh-picker-button:focus-visible {
+	border-color: var(--arkh-accent);
+	background: #2a2520;
+	box-shadow: none;
+	outline: none;
+}
+
+.arkh-picker-button > i { flex: none; color: #d3aa52; font-size: 12px; }
+.arkh-picker-label { flex: none; max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arkh-picker-sample { flex: 1; overflow: hidden; color: #d3aa52; font-size: 17px; line-height: 26px; text-align: right; white-space: nowrap; }
+.arkh-picker-arrow { transition: transform 120ms; }
+.arkh-picker-button[aria-expanded="true"] .arkh-picker-arrow { transform: rotate(180deg); }
+.arkh-picker.disabled .arkh-picker-button { opacity: 0.6; border-style: dashed; }
+
+.arkh-picker-menu {
+	position: absolute;
+	z-index: 100;
+	inset: auto 0 calc(100% + 4px);
+	padding: 6px;
+	border: 1px solid var(--arkh-accent);
+	border-radius: 4px;
+	background: #1d1a17;
+	color: #efe6d5;
+	box-shadow: 0 4px 16px rgb(0 0 0 / 55%);
+}
+
+.arkh-picker-menu[hidden], .arkh-picker-search[hidden] { display: none; }
+
+.arkh-picker .arkh-picker-search {
+	width: 100%;
+	height: 28px;
+	margin: 0 0 6px;
+	border: 1px solid #5b4d33;
+	background: #110f0d;
+	color: #efe6d5;
+}
+
+.arkh-picker-list { max-height: min(320px, 45vh); overflow-y: auto; scrollbar-width: thin; }
+.arkh-picker-group { padding: 6px 6px 3px; color: #b9a884; font-size: 11px; }
+
+.arkh-picker .arkh-picker-option {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.9fr);
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	height: 28px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 6px;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+	color: inherit;
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1;
+	text-align: left;
+	cursor: pointer;
+}
+
+.arkh-picker .arkh-picker-option:hover,
+.arkh-picker .arkh-picker-option:focus { background: #3a3126; box-shadow: none; outline: none; }
+.arkh-picker .arkh-picker-option.selected { background: #4b3c1f; }
+.arkh-picker-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arkh-picker-dots { display: inline-flex; gap: 3px; }
+.arkh-dot { width: 10px; height: 10px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 50%; }
+
+/* ---------- Cartão de chat ---------- */
+.arkh-original { overflow-wrap: anywhere; line-height: 1.25; }
+
+.arkh-original + .arkh-translation {
+	margin-top: 6px;
+	padding-top: 5px;
+	border-top: 1px solid color-mix(in srgb, var(--arkh-accent) 55%, transparent);
+	user-select: text;
+}
+
+.arkh-original + .arkh-translation[data-arkh-label]::before {
+	content: attr(data-arkh-label);
+	display: block;
+	margin-bottom: 2px;
+	font-size: 11px;
+	font-style: italic;
+	opacity: 0.75;
+}
+
+.arkh-globe { margin-inline: 4px; cursor: default; }
+a.arkh-globe { cursor: pointer; }
+.arkh-globe.known { color: #2c8a3c; }
+.arkh-globe.understood { color: #2f6fc4; }
+.arkh-globe.unknown { color: #c03a2b; }
+
+/* ---------- Diários ---------- */
+span.arkh-journal, span.arkhron-journal, span.polyglot-journal { background-color: var(--arkh-highlight); }
+
+/* ---------- Janela de configuração ---------- */
+.arkhron-languages-config {
+	--ink: #14131a;
+	--panel: #1d1b24;
+	--raised: #292632;
+	--line: #3d3948;
+	--text: #f1eadc;
+	--muted: #b9b1a6;
+	--gold: #dcb25a;
+	min-width: 760px;
+	min-height: 480px;
+	color: var(--text);
+}
+
+.arkhron-languages-config .window-content { padding: 0; overflow: hidden; background: var(--ink); color: var(--text); }
+.arkhron-languages-config [hidden] { display: none !important; }
+
+.arkhron-languages-config .arkh-config {
+	display: grid;
+	grid-template: minmax(0, 1fr) auto / 188px minmax(0, 1fr);
+	flex: 1;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.arkh-config :where(h2, h3, h4, p, figure) { margin: 0; border: 0; color: inherit; text-shadow: none; }
+
+/* Todos os controles partem daqui, para a janela ficar igual em qualquer tema ou sistema. */
+.arkhron-languages-config .arkh-config :where(button, select, input:not([type="checkbox"], [type="range"], [type="color"])) {
+	width: auto;
+	height: 34px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: var(--raised);
+	box-shadow: none;
+	color: var(--text);
+	font-size: 14px;
+	line-height: 1.2;
+	text-shadow: none;
+}
+
+.arkhron-languages-config .arkh-config :where(button) { justify-content: center; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.arkhron-languages-config .arkh-config :where(button:not(:disabled)):hover { border-color: var(--gold); background: #342f3d; color: var(--text); }
+.arkhron-languages-config .arkh-config button:disabled { opacity: 0.4; cursor: default; }
+.arkhron-languages-config .arkh-config :is(button, input, select):focus { outline: none; }
+.arkhron-languages-config .arkh-config :is(button, input, select):focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.arkhron-languages-config .arkh-config input::placeholder { color: #8f887f; }
+.arkhron-languages-config .arkh-config .arkh-quiet { border-color: transparent; background: none; color: var(--muted); }
+
+/* Navegação */
+.arkh-nav { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; border-right: 1px solid var(--line); background: var(--panel); }
+.arkhron-languages-config .arkh-nav button { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: 40px; border-color: transparent; background: none; color: var(--muted); text-align: left; }
+.arkhron-languages-config .arkh-nav button.active { background: var(--raised); color: var(--text); }
+.arkh-nav button.active i { color: var(--gold); }
+
+.arkh-tab { display: none; min-width: 0; min-height: 0; padding: 20px 24px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.arkh-tab.active { display: block; }
+.arkh-tab h3 { margin: 24px 0 4px; font-size: 17px; font-weight: 600; }
+.arkh-help { max-width: 62ch; color: var(--muted); }
+
+/* Idiomas: lista e painel */
+.arkh-split.active { display: grid; grid-template-columns: 288px minmax(0, 1fr); padding: 0; overflow: hidden; }
+.arkh-side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+.arkh-side-tools { display: flex; gap: 8px; padding: 12px; }
+.arkhron-languages-config .arkh-side-tools input { flex: 1; min-width: 0; }
+.arkh-side-list { flex: 1; min-height: 0; padding: 0 12px 12px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.arkh-side-list h3 { margin: 12px 4px 6px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.arkh-side-list h3:first-child { margin-top: 0; }
+.arkh-empty { padding: 0 4px 4px; color: var(--muted); font-size: 13px; }
+[data-custom]:not(:empty) + .arkh-empty { display: none; }
+
+.arkhron-languages-config .arkh-lang .arkh-lang-button {
+	display: grid;
+	grid-template: auto auto / minmax(0, 1fr) minmax(0, 116px);
+	align-items: center;
+	gap: 0 10px;
+	width: 100%;
+	height: 50px;
+	padding: 0 10px;
+	border-color: transparent;
+	background: none;
+	text-align: left;
+}
+
+.arkhron-languages-config .arkh-lang .arkh-lang-button:hover { border-color: transparent; background: var(--panel); }
+.arkhron-languages-config .arkh-lang.selected .arkh-lang-button { border-color: var(--gold); background: var(--raised); }
+.arkh-lang-name { align-self: end; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.arkh-lang-meta { grid-row: 2; align-self: start; overflow: hidden; color: var(--muted); font-size: 12px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.arkh-lang .arkh-sample { grid-area: 1 / 2 / 3; text-align: right; }
+.arkh-config .arkh-sample { overflow: hidden; color: var(--gold); font-weight: 400; line-height: 1.5; white-space: nowrap; }
+
+.arkh-detail { min-width: 0; min-height: 0; padding: 16px 20px 20px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.arkh-detail.empty { visibility: hidden; }
+.arkh-detail-head { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+.arkh-detail-head h2 { flex: 1; overflow: hidden; font-size: 24px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.arkhron-languages-config .arkh-detail-head input { flex: 1; min-width: 0; height: 38px; font-size: 18px; }
+.arkh-detail:not(.custom) :is([data-name], .arkh-remove, [data-custom-help]), .arkh-detail.custom [data-title] { display: none; }
+.arkh-detail > .arkh-help { margin-top: 8px; }
+.arkh-detail h4 { margin: 20px 0 8px; font-size: 15px; font-weight: 600; }
+
+.arkh-stage { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.arkh-stage-runes { display: flex; align-items: center; justify-content: center; min-height: 116px; max-height: 170px; padding: 14px 18px; overflow: hidden; color: var(--gold); line-height: 1.3; overflow-wrap: anywhere; text-align: center; }
+.arkhron-languages-config .arkh-stage input { width: 100%; border-width: 1px 0 0; border-radius: 0 0 8px 8px; background: transparent; color: var(--muted); text-align: center; }
+
+.arkh-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.arkhron-languages-config .arkh-modes button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px; height: auto; padding: 10px 12px; text-align: left; white-space: normal; }
+.arkh-modes strong { font-size: 14px; font-weight: 600; }
+.arkh-modes span { color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.35; }
+
+.arkh-alphabets { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.arkhron-languages-config .arkh-alphabets button { display: flex; flex-direction: column; gap: 2px; height: 70px; padding: 6px 8px; overflow: hidden; }
+.arkh-alphabets .arkh-sample { display: flex; flex: 1; align-items: center; justify-content: center; width: 100%; color: var(--text); }
+.arkh-alphabet-name { width: 100%; overflow: hidden; color: var(--muted); font-size: 12px; font-weight: 400; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.arkhron-languages-config .arkh-config button[aria-pressed="true"]:is([data-mode], [data-font]) { border-color: var(--gold); background: #3a3228; }
+.arkh-alphabets [aria-pressed="true"] :is(.arkh-sample, .arkh-alphabet-name) { color: var(--gold); }
+
+/* Alfabetos */
+.arkhron-languages-config .arkh-tab > [data-filter] { width: 260px; margin: 12px 0 4px; }
+.arkh-font { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.arkh-font-id { grid-row: span 2; }
+.arkh-font-id strong { display: block; font-size: 15px; font-weight: 600; }
+.arkh-font-id span { color: var(--muted); font-size: 12px; }
+.arkh-font > .arkh-sample { display: flex; align-items: center; height: 54px; }
+.arkh-font-controls { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.arkh-font-controls output { width: 40px; }
+.arkh-font-controls label { display: flex; align-items: center; gap: 5px; margin-left: 8px; white-space: nowrap; }
+.arkhron-languages-config .arkh-font-controls input[type="range"] { flex: 0 1 170px; accent-color: var(--gold); }
+.arkhron-languages-config .arkh-font-controls input[type="checkbox"] { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--gold); }
+
+/* Opções */
+.arkh-setting { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.arkh-setting:last-child { border-bottom: 0; }
+.arkh-setting label { color: var(--text); font-size: 15px; font-weight: 600; }
+.arkh-setting p { grid-column: 1; max-width: 62ch; color: var(--muted); font-size: 13px; }
+.arkh-control { display: flex; grid-area: 1 / 2 / 3; align-items: center; justify-content: flex-end; }
+.arkhron-languages-config .arkh-control :is(input[type="text"], select) { width: 100%; }
+.arkhron-languages-config .arkh-control input[type="number"] { width: 90px; }
+.arkhron-languages-config .arkh-control input[type="color"] { width: 90px; height: 34px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); }
+
+.arkhron-languages-config .arkh-config input.arkh-switch {
+	position: relative;
+	appearance: none;
+	flex: none;
+	width: 44px;
+	height: 24px;
+	margin: 0;
+	border: 1px solid #6b6578;
+	border-radius: 12px;
+	background: var(--ink);
+	cursor: pointer;
+	transition: background 120ms;
+}
+
+.arkhron-languages-config .arkh-config input.arkh-switch::before,
+.arkhron-languages-config .arkh-config input.arkh-switch::after { content: none; }
+.arkhron-languages-config .arkh-config input.arkh-switch::before { content: ""; position: absolute; inset: 3px auto auto 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform 120ms; }
+.arkhron-languages-config .arkh-config input.arkh-switch:checked { border-color: var(--gold); background: var(--gold); }
+.arkhron-languages-config .arkh-config input.arkh-switch:checked::before { background: var(--ink); transform: translateX(20px); }
+
+/* Exemplos de chat e diário */
+.arkh-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.arkh-previews.off { opacity: 0.35; }
+.arkh-previews figure { display: flex; flex-direction: column; max-width: none; }
+.arkh-previews figcaption { margin-bottom: 6px; color: var(--muted); font-size: 13px; text-align: left; }
+.arkh-card, .arkh-page { border-radius: 6px; background: #f1ebdd; color: #24201b; }
+.arkh-card { position: relative; flex: 1; min-height: 120px; padding: 10px 30px 10px 12px; font-size: 13px; }
+.arkh-card [data-runes] { line-height: 1.25; overflow-wrap: anywhere; }
+.arkh-card .line { margin-top: 6px; padding-top: 5px; border-top: 1px solid #c4ad7c; }
+.arkh-card em { display: block; color: #655c50; font-size: 11px; }
+.arkh-card .arkh-globe { position: absolute; top: 10px; right: 8px; }
+.arkh-card .arkh-globe.none { display: none; }
+.arkh-tab[data-tab-id="journal"] .arkh-help { margin-bottom: 8px; }
+.arkh-page { margin-bottom: 12px; padding: 14px 18px; font-family: Georgia, serif; font-size: 15px; }
+.arkh-page p + p { margin-top: 8px; }
+
+/* Rodapé */
+.arkh-footer { display: flex; grid-column: 1 / -1; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--panel); }
+.arkh-dirty { flex: 1; color: var(--gold); font-size: 13px; text-align: right; visibility: hidden; }
+.arkh-config.dirty .arkh-dirty { visibility: visible; }
+.arkhron-languages-config .arkh-footer .arkh-save { min-width: 120px; border-color: var(--gold); background: var(--gold); color: #1b160c; font-weight: 600; }
+.arkhron-languages-config .arkh-footer .arkh-save:hover { background: #ebc572; color: #1b160c; }
+
+@media (prefers-reduced-motion: reduce) {
+	.arkh-switch, .arkh-switch::before, .arkh-picker-arrow { transition: none !important; }
+}
