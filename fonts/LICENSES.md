@@ -1,6 +1,6 @@
 # Font licenses
 
-The module code is MIT (see `LICENSE` in the root). The fonts have their own licenses.
+The fonts have their own licenses. For code, see the [project license](../LICENSE) and the [MIT notice for Polyglot](../LICENSES/Polyglot-MIT.txt).
 
 | Font | Author | License |
 | --- | --- | --- |

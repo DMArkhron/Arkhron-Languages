@@ -34,4 +34,14 @@ Do not use it together with Polyglot. The original text is sent to every player 
 
 ## 👤 Credits and license
 
-Developed by DM Arkhron. Based on the code of [Polyglot](https://github.com/mclemente/fvtt-module-polyglot) by Matheus Clemente, which descends from PolyGlot by KaKaRoTo. Code under the [MIT license](LICENSE). Fonts have their own licenses: see [fonts/LICENSES.md](fonts/LICENSES.md).
+Developed by DM Arkhron. Based on the code of [Polyglot](https://github.com/mclemente/fvtt-module-polyglot) by Matheus Clemente, which descends from PolyGlot by KaKaRoTo. Fonts have their own licenses: see [fonts/LICENSES.md](fonts/LICENSES.md).
+
+## License
+
+[Arkhron Free Access and Distribution License v1.0](LICENSES/Arkhron.en.md)
+
+Use in paid or commissioned games is permitted. Selling copies or charging for access to the module or system requires permission. These terms apply to DM Arkhron’s original materials. Third-party licenses and the terms of already distributed versions continue to apply. In this repository, the license covers only original implementation code owned by DM Arkhron. Game content, compendiums, fonts, trademarks, and materials governed by other licenses are outside this scope.
+
+[LICENSES/Polyglot-MIT.txt](LICENSES/Polyglot-MIT.txt) · [fonts/LICENSES.md](fonts/LICENSES.md)
+
+[Português (Brasil)](LICENSE) · [English](LICENSES/Arkhron.en.md) · [Español](LICENSES/Arkhron.es.md) · [Русский](LICENSES/Arkhron.ru.md) · [Deutsch](LICENSES/Arkhron.de.md) · [Français](LICENSES/Arkhron.fr.md) · [Italiano](LICENSES/Arkhron.it.md)
