@@ -9,6 +9,8 @@ Speak Draconic, Elvish or the languages of your own world. Those who know the la
 - Language selector in chat, based on each character sheet.
 - Speech bubbles and journal passages in runes.
 - Your own languages and 30 alphabets, plus your own fonts.
+- Real-world languages for campaigns set on Earth, in any system: 64 languages such as Japanese, Arabic, Russian, Hindi and Korean, each in its real script. The scrambled text is made up, not a translation.
+- Set the languages of each character with a button on the sheet or in the **Characters** tab, even if the system has no language field.
 - Cipher mode, so players can decipher the runes.
 - Interface in seven languages.
 

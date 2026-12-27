@@ -9,6 +9,8 @@ Habla en Dracónico, Élfico o en los idiomas de tu mundo. Quien conoce el idiom
 - Selector de idioma en el chat, según la ficha de cada personaje.
 - Bocadillos y fragmentos de diarios en runas.
 - Idiomas propios y 30 alfabetos, además de tus propias fuentes.
+- Idiomas del mundo real para campañas en el planeta Tierra, en cualquier sistema: 64 idiomas como japonés, árabe, ruso, hindi y coreano, cada uno con su escritura verdadera. El texto es inventado, no una traducción.
+- Marca los idiomas de cada personaje con un botón en la ficha o en la pestaña **Personajes**, aunque el sistema no tenga campo de idiomas.
 - Modo Cifrado, para que los jugadores descifren las runas.
 - Interfaz en siete idiomas.
 

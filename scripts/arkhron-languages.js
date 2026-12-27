@@ -5,10 +5,14 @@
 import { registerChatBubbles } from "./ChatBubbles.js";
 import { getFontDefinitions } from "./Fonts.js";
 import { GenericLanguageProvider, LanguageProvider, SYSTEM_PROVIDERS } from "./providers/_module.js";
-import { FLAG, JOURNAL_CLASS, JOURNAL_SELECTOR, MODULE_ID, TITLE, escapeHTML, getSetting, sampleText, setSetting, slugify, swapLetters, toLatin } from "./constants.js";
+import { ACTOR_FLAG, FLAG, JOURNAL_CLASS, JOURNAL_SELECTOR, MODULE_ID, TITLE, escapeHTML, getSetting, sampleText, setSetting, slugify, swapLetters, toLatin } from "./constants.js";
 import { addSetting } from "./settings.js";
 import { scrambleText, transformHTML } from "./scramble.js";
 import { LanguagePicker } from "./ui/LanguagePicker.js";
+import { WORLD_LANGUAGES } from "./world/languages.js";
+import { SCRIPTS, worldText } from "./world/scripts.js";
+import { ActorLanguagesConfig } from "./forms/ActorLanguages.js";
+import { askLanguageSet } from "./forms/ChooseSet.js";
 
 export class ArkhronLanguages {
 	/** Idiomas que o usuário atual fala (token selecionado + personagem). */
@@ -45,7 +49,8 @@ export class ArkhronLanguages {
 		registerModule: (id, provider) => this.#registerModule(id, provider),
 		registerSystem: (provider) => this.#register(`system.${game.system.id}`, provider),
 		getLanguages: () => foundry.utils.deepClone(this.provider.languages),
-		getActorLanguages: (actor) => [...this.provider.getUserLanguages(actor)[0]],
+		getActorLanguages: (actor) => [...this.getActorLanguages(actor)[0]],
+		editActorLanguages: (actor) => new ActorLanguagesConfig({ actor }).render({ force: true }),
 		understands: (lang) => this.isLanguageknownOrUnderstood(lang),
 		scramble: (text, lang, salt = "") => this.scrambleString(text, salt, lang),
 		refresh: () => this.reload()
@@ -95,12 +100,37 @@ export class ArkhronLanguages {
 		return [...actors];
 	}
 
+	/** Idiomas marcados pelo botão do módulo, que existem na lista atual. */
+	getMarkedLanguages(actor) {
+		const marked = actor.flags?.[MODULE_ID]?.[ACTOR_FLAG];
+		return (Array.isArray(marked) ? marked : []).filter((key) => key in this.provider.languages);
+	}
+
+	/** Todos falam o idioma padrão? Só vale com os idiomas reais. */
+	get everyoneSpeaksDefault() {
+		return this.provider.isWorld && getSetting("everyoneDefault");
+	}
+
+	/** Idiomas de um ator: os da ficha mais os marcados pelo botão do módulo. */
+	getActorLanguages(actor) {
+		const [spoken, written] = this.provider.getUserLanguages(actor);
+		for (const lang of this.getMarkedLanguages(actor)) {
+			spoken.add(lang);
+			written.add(lang);
+		}
+		if (spoken.size && this.everyoneSpeaksDefault) {
+			spoken.add(this.defaultLanguage);
+			written.add(this.defaultLanguage);
+		}
+		return [spoken, written];
+	}
+
 	getUserLanguages(actors = this.getUserActors()) {
 		const spoken = new Set();
 		const written = new Set();
 		for (const actor of actors) {
 			try {
-				const [s, w] = this.provider.getUserLanguages(actor);
+				const [s, w] = this.getActorLanguages(actor);
 				for (const lang of s) spoken.add(lang);
 				for (const lang of w) written.add(lang);
 			} catch (err) {
@@ -191,7 +221,7 @@ export class ArkhronLanguages {
 				id: lang,
 				label: this.provider.getLabel(lang),
 				style: this._getFontStyle(lang, { size: false }),
-				sample: sampleText(this.provider.getLabel(lang), this.#getFont(lang)),
+				sample: this.getSample(lang),
 				group: isGM && !users.length ? "unknown" : "known",
 				isDefault: lang === this.defaultLanguage,
 				users
@@ -210,6 +240,7 @@ export class ArkhronLanguages {
 			const everything = [this.omniglot, this.truespeech, this.comprehendLanguages].some((key) => key && known.has(key));
 			if (everything) all.forEach((key) => known.add(key));
 			if (this.truespeech) known.add(this.truespeech);
+			if (this.everyoneSpeaksDefault) known.add(this.defaultLanguage);
 			return [actor, known];
 		}));
 		for (const user of this.provider.filterUsers(ownedActors)) {
@@ -241,6 +272,7 @@ export class ArkhronLanguages {
 		const { rng = "default" } = this.provider.languages[lang] ?? {};
 		// Fontes de runas não têm letras acentuadas: tira os acentos no modo sem sorteio.
 		const font = this.#getFont(lang);
+		if (font.script) return this.#worldText(string, font, rng, rng === "unique" ? `${salt}|${lang}` : lang, lang);
 		if (rng === "none") return swapLetters(toLatin(string), font);
 		const { alphabeticOnly, logographical } = font;
 		return swapLetters(scrambleText(string, {
@@ -252,10 +284,32 @@ export class ArkhronLanguages {
 	}
 
 	/** Runas de exemplo para a janela de configuração, com um alfabeto e modo ainda não salvos. */
-	previewText(text, font, rng) {
+	previewText(text, font, rng, lang = "") {
+		if (font.script) return this.#worldText(text, font, rng, lang || "preview", lang);
 		if (rng === "none") return swapLetters(toLatin(text), font);
 		const { alphabeticOnly, logographical } = font;
 		return swapLetters(scrambleText(text, { seed: "preview", alphabeticOnly, logographical, keepPunctuation: getSetting("RuneRegex") }), font);
+	}
+
+	/** Texto inventado com as letras de uma escrita real, no jeito do idioma. */
+	#worldText(text, font, rng, seed, lang) {
+		const data = WORLD_LANGUAGES[lang];
+		const letters = data?.font.toLowerCase() === font.script ? data.letters : undefined;
+		return worldText(text, { script: font.script, letters, seed, cipher: rng === "none" });
+	}
+
+	/** Amostra de um idioma: o nome nele mesmo, se for real, ou o nome em runas. */
+	getSample(lang, fontName = this.provider.getLanguageFont(lang), label = this.provider.getLabel(lang)) {
+		const font = this.provider.fonts[fontName] ?? this.provider.fonts[this.provider.defaultFont];
+		const data = WORLD_LANGUAGES[lang];
+		if (!font.script) return sampleText(label, font);
+		if (data?.native && data.font === fontName) return data.native;
+		return SCRIPTS[font.script].sample;
+	}
+
+	/** Direção da escrita: "rtl" em árabe e hebraico. */
+	getDirection(lang) {
+		return SCRIPTS[this.#getFont(lang).script]?.dir ?? "ltr";
 	}
 
 	scrambleHTML(html, salt, lang) {
@@ -269,7 +323,8 @@ export class ArkhronLanguages {
 	/** CSS do alfabeto de um idioma. */
 	_getFontStyle(lang, { size = true } = {}) {
 		const { fontFamily, fontSize } = this.#getFont(lang);
-		return `font-family: "${fontFamily.replace(/["\\;]/g, "")}";${size ? ` font-size: ${Number(fontSize) || 100}%;` : ""}`;
+		const family = fontFamily === "inherit" ? "" : `font-family: "${fontFamily.replace(/["\\;]/g, "")}";`;
+		return `${family}${size ? ` font-size: ${Number(fontSize) || 100}%;` : ""}`;
 	}
 
 	/* -------------------------------------------- */
@@ -328,6 +383,7 @@ export class ArkhronLanguages {
 		const runes = document.createElement("div");
 		runes.className = "arkh-original";
 		runes.style.cssText = this._getFontStyle(lang);
+		runes.dir = this.getDirection(lang);
 
 		const translation = document.createElement("div");
 		translation.className = "arkh-translation";
@@ -468,15 +524,17 @@ export class ArkhronLanguages {
 		const saved = this.#originals.get(span);
 		if (hide) {
 			if (saved) return;
-			this.#originals.set(span, { html: span.innerHTML, style: span.style.cssText });
+			this.#originals.set(span, { html: span.innerHTML, style: span.style.cssText, dir: span.dir });
 			span.innerHTML = this.scrambleHTML(span.innerHTML, salt, lang);
 			span.style.cssText = this._getFontStyle(lang, { size: !getSetting("IgnoreJournalFontSize") });
+			span.dir = this.getDirection(lang);
 			span.dataset.tooltip = "????";
 			return;
 		}
 		if (saved) {
 			span.innerHTML = saved.html;
 			span.style.cssText = saved.style;
+			span.dir = saved.dir;
 			this.#originals.delete(span);
 		}
 		span.dataset.tooltip = escapeHTML(this.provider.getLabel(lang));
@@ -491,6 +549,13 @@ export class ArkhronLanguages {
 
 	/** Botão "Alternar runas" no cabeçalho, para o Mestre ou dono ver como fica para quem não entende. */
 	getHeaderControls(app, controls) {
+		const ActorSheet = foundry.applications.sheets?.ActorSheetV2;
+		// Só na ficha: outras janelas do sistema também apontam para o ator.
+		const isSheet = app.document?.documentName === "Actor" && ((ActorSheet && app instanceof ActorSheet) || app.document.sheet === app);
+		if (game.user.isGM && isSheet && app.options?.actions) {
+			app.options.actions.arkhActorLanguages = () => this.api.editActorLanguages(app.document);
+			controls.push({ action: "arkhActorLanguages", icon: "fa-solid fa-language", label: "ARKHRON_LANG.Actor.button", visible: true });
+		}
 		if (!app.document || !(game.user.isGM || app.document.isOwner)) return;
 		const isJournal = app.document.documentName === "JournalEntry";
 		if (!app.options?.actions || controls.some((control) => control.action === "arkhToggleRunes")) return;
@@ -566,6 +631,17 @@ export class ArkhronLanguages {
 
 		Hooks.on("renderDocumentSheetV2", (app, html) => this.renderSheet(app, html));
 		Hooks.on("getHeaderControlsApplicationV2", (app, controls) => this.getHeaderControls(app, controls));
+		// Fichas antigas (Application V1), ainda usadas por vários sistemas.
+		Hooks.on("getActorSheetHeaderButtons", (app, buttons) => {
+			const actor = app.document ?? app.actor;
+			if (!game.user.isGM || actor?.documentName !== "Actor") return;
+			buttons.unshift({
+				class: "arkh-actor-languages",
+				icon: "fa-solid fa-language",
+				label: game.i18n.localize("ARKHRON_LANG.Actor.button"),
+				onclick: () => this.api.editActorLanguages(actor)
+			});
+		});
 		Hooks.on("getProseMirrorMenuDropDowns", (menu, items) => this.getProseMirrorMenuDropDowns(menu, items));
 	}
 
@@ -587,5 +663,6 @@ export class ArkhronLanguages {
 		if (getSetting("enableChatFeatures") && !this.picker) this.renderChatInput(ui.chat, null);
 		this.refresh({ force: true });
 		Hooks.callAll("arkhronLanguages.ready", this.api);
+		askLanguageSet();
 	}
 }

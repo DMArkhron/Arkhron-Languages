@@ -37,7 +37,8 @@
 				"alphabets": "Alphabets",
 				"rules": "Rules and magic",
 				"chat": "Chat",
-				"journal": "Journals"
+				"journal": "Journals",
+				"actors": "Characters"
 			},
 			"customTitle": "Your world's languages",
 			"customHint": "They appear on the character sheet, under World Languages, so you can mark who speaks them.",
@@ -78,7 +79,12 @@
 				"gm": "The Gamemaster sees"
 			},
 			"journalBefore": "Carved on the wall:",
-			"off": "Off"
+			"off": "Off",
+			"set": "Language set",
+			"worldTitle": "Real-world languages",
+			"groupFantasy": "Fantasy alphabets",
+			"groupWorld": "Real-world scripts",
+			"scriptNote": "The text is made up: it looks like the language, but it is not a translation."
 		},
 		"Settings": {
 			"defaultLanguage": {
@@ -160,6 +166,10 @@
 			"languageStat": {
 				"name": "Language Additional Stat",
 				"hint": "Optional. Key of a Savage Worlds Additional Stat with languages separated by commas. Language skills still count."
+			},
+			"everyoneDefault": {
+				"name": "Everyone speaks the default language",
+				"hint": "With real-world languages, nobody needs the default language on their sheet."
 			}
 		},
 		"Tour": {
@@ -196,6 +206,27 @@
 			"sample": "The dragon is awake. Run!"
 		},
 		"T20LanguagesOff": "Arkhron - Languages: languages are turned off on the Tormenta20 sheet. Enable the Languages option in the system settings to be able to mark them.",
-		"TableLanguage": "Table language"
+		"TableLanguage": "Table language",
+		"Actor": {
+			"button": "Character languages",
+			"hint": "Tick the languages this character speaks and understands.",
+			"hintDefault": "Tick the languages this character speaks and understands. Everyone already knows {language}, the default language.",
+			"fromSheet": "on sheet",
+			"none": "No languages ticked",
+			"edit": "Choose",
+			"empty": "There are no characters in this world yet.",
+			"search": "Search character",
+			"tabHint": "Set who speaks what. It works in any system, even if the sheet has no language field. The same button appears at the top of the sheet.",
+			"saveFirst": "You switched the language set. Save first, then set the characters."
+		},
+		"Choose": {
+			"title": "Which languages does your campaign use?",
+			"text": "The module has two language sets. Pick the one that suits your setting.",
+			"fantasy": "Fantasy",
+			"fantasyHint": "the languages of your game system, written in runes and ancient alphabets.",
+			"world": "Real world",
+			"worldHint": "Portuguese, Japanese, Arabic, Russian and more, each in its real script. For campaigns set on Earth, in any system.",
+			"later": "You can change this later in the module configuration window."
+		}
 	}
 }

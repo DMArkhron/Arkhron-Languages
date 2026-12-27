@@ -74,7 +74,7 @@ export default class dnd5eLanguageProvider extends LanguageProvider {
 
 	syncSystemConfig(customLanguages) {
 		this.#original ??= { ...CONFIG.DND5E.languages };
-		const config = getSetting("replaceLanguages") ? {} : { ...this.#original };
+		const config = this.replacesSystem ? {} : { ...this.#original };
 		delete config[CATEGORY];
 		const children = Object.fromEntries(Object.entries(customLanguages).map(([key, { label }]) => [key, label]));
 		if (Object.keys(children).length) {

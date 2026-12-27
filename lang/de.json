@@ -37,7 +37,8 @@
 				"alphabets": "Alphabete",
 				"rules": "Regeln und Magie",
 				"chat": "Chat",
-				"journal": "Journale"
+				"journal": "Journale",
+				"actors": "Charaktere"
 			},
 			"customTitle": "Sprachen deiner Welt",
 			"customHint": "Sie erscheinen auf dem Charakterbogen unter Sprachen der Welt, damit du markieren kannst, wer sie spricht.",
@@ -78,7 +79,12 @@
 				"gm": "Der Spielleiter sieht"
 			},
 			"journalBefore": "In die Wand gemeißelt:",
-			"off": "Aus"
+			"off": "Aus",
+			"set": "Sprachgruppe",
+			"worldTitle": "Sprachen der echten Welt",
+			"groupFantasy": "Fantasy-Alphabete",
+			"groupWorld": "Schriften der echten Welt",
+			"scriptNote": "Der Text ist erfunden: Er sieht aus wie die Sprache, ist aber keine Übersetzung."
 		},
 		"Settings": {
 			"defaultLanguage": {
@@ -160,6 +166,10 @@
 			"languageStat": {
 				"name": "Zusätzlicher Wert für Sprachen",
 				"hint": "Optional. Schlüssel eines zusätzlichen Werts in Savage Worlds mit durch Kommas getrennten Sprachen. Sprachfertigkeiten zählen weiterhin."
+			},
+			"everyoneDefault": {
+				"name": "Alle sprechen die Standardsprache",
+				"hint": "Bei Sprachen der echten Welt muss niemand die Standardsprache auf dem Bogen markieren."
 			}
 		},
 		"Tour": {
@@ -196,6 +206,27 @@
 			"sample": "Der Drache ist wach. Lauft!"
 		},
 		"T20LanguagesOff": "Arkhron - Languages: Sprachen sind auf dem Tormenta20-Bogen ausgeschaltet. Aktiviere die Option Sprachen in den Systemeinstellungen, um sie markieren zu können.",
-		"TableLanguage": "Sprache am Tisch"
+		"TableLanguage": "Sprache am Tisch",
+		"Actor": {
+			"button": "Sprachen des Charakters",
+			"hint": "Markiere die Sprachen, die dieser Charakter spricht und versteht.",
+			"hintDefault": "Markiere die Sprachen, die dieser Charakter spricht und versteht. Die Standardsprache {language} kennen bereits alle.",
+			"fromSheet": "auf dem Bogen",
+			"none": "Keine Sprache markiert",
+			"edit": "Auswählen",
+			"empty": "In dieser Welt gibt es noch keine Charaktere.",
+			"search": "Charakter suchen",
+			"tabHint": "Lege fest, wer was spricht. Das geht in jedem System, auch wenn der Bogen kein Sprachfeld hat. Dieselbe Schaltfläche steht oben auf dem Bogen.",
+			"saveFirst": "Du hast die Sprachgruppe gewechselt. Speichere zuerst, um die Charaktere einzustellen."
+		},
+		"Choose": {
+			"title": "Welche Sprachen nutzt deine Kampagne?",
+			"text": "Das Modul hat zwei Sprachgruppen. Wähle die, die zu deiner Spielwelt passt.",
+			"fantasy": "Fantasy",
+			"fantasyHint": "die Sprachen deines Spielsystems, geschrieben in Runen und alten Alphabeten.",
+			"world": "Echte Welt",
+			"worldHint": "Portugiesisch, Japanisch, Arabisch, Russisch und mehr, jede in ihrer echten Schrift. Für Kampagnen auf der Erde, in jedem System.",
+			"later": "Du kannst das später im Konfigurationsfenster des Moduls ändern."
+		}
 	}
 }

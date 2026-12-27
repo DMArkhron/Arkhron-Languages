@@ -15,4 +15,6 @@ The full texts are in `licenses/`.
 
 ## Changes made to the Noto fonts
 
-The `Arkhron` fonts keep only a selection of each script's letters. Those letters were reassigned to A-Z, a-z and 0-9, so they are decorative alphabets for fantasy games and do not spell anything in the original scripts. The fonts were renamed and scaled, and remain under the SIL Open Font License 1.1.
+Files starting with `ArkhronWorld` keep the original letters and layout rules of each script. They were only reduced to the characters the module uses and renamed.
+
+The other `Arkhron` fonts keep only a selection of each script's letters. Those letters were reassigned to A-Z, a-z and 0-9, so they are decorative alphabets for fantasy games and do not spell anything in the original scripts. The fonts were renamed and scaled, and remain under the SIL Open Font License 1.1.

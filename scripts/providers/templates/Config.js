@@ -1,5 +1,5 @@
 import LanguageProvider from "./Base.js";
-import { getSetting, slugify } from "../../constants.js";
+import { slugify } from "../../constants.js";
 
 /** Aceita o que os sistemas usam para listas: Array, Set, texto separado por ; ou vazio. */
 export function toList(value) {
@@ -35,7 +35,7 @@ export default class ConfigLanguageProvider extends LanguageProvider {
 		const config = this.config;
 		if (!config) return;
 		this.#original ??= { ...config };
-		const next = getSetting("replaceLanguages") ? {} : { ...this.#original };
+		const next = this.replacesSystem ? {} : { ...this.#original };
 		for (const [key, { label }] of Object.entries(customLanguages)) next[key] = label;
 		// Altera o próprio objeto, porque o sistema pode guardar referências a ele.
 		for (const key of Object.keys(config)) if (!(key in next)) delete config[key];
@@ -45,7 +45,12 @@ export default class ConfigLanguageProvider extends LanguageProvider {
 	getUserLanguages(actor) {
 		const { keys, names } = this.readActor(actor);
 		const known = new Set();
-		for (const key of keys) known.add(key in this.languages ? key : this.findLanguage(key) || slugify(key));
+		for (const key of keys) {
+			const found = key in this.languages ? key : this.findLanguage(key);
+			if (found) known.add(found);
+			// Chave do sistema que saiu da lista (idiomas reais ligados) não conta.
+			else if (!this.replacesSystem) known.add(slugify(key));
+		}
 		// Nome digitado que não está cadastrado vale como idioma mesmo assim.
 		for (const name of names) known.add(this.findLanguage(name) || slugify(name));
 		known.delete("");

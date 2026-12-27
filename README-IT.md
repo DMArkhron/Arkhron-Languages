@@ -9,6 +9,8 @@ Parla in Draconico, Elfico o nelle lingue del tuo mondo. Chi conosce la lingua l
 - Selettore di lingua in chat, in base alla scheda di ogni personaggio.
 - Fumetti e brani dei diari in rune.
 - Lingue tue e 30 alfabeti, più i tuoi font.
+- Lingue del mondo reale per campagne sul pianeta Terra, con qualsiasi sistema: 64 lingue come giapponese, arabo, russo, hindi e coreano, ognuna con la sua vera scrittura. Il testo è inventato, non è una traduzione.
+- Imposta le lingue di ogni personaggio con un pulsante sulla scheda o nella scheda **Personaggi**, anche se il sistema non ha un campo per le lingue.
 - Modalità Cifrato, perché i giocatori decifrino le rune.
 - Interfaccia in sette lingue.
 

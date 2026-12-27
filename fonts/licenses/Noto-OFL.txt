@@ -25,6 +25,21 @@ ArkhronPhoenician: Copyright 2022 The Noto Project Authors (https://github.com/n
 ArkhronRunic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/runic)
 ArkhronShavian: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/shavian)
 ArkhronUgaritic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ugaritic)
+ArkhronWorldArabic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+ArkhronWorldHebrew: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/hebrew)
+ArkhronWorldDevanagari: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+ArkhronWorldBengali: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/bengali)
+ArkhronWorldTamil: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
+ArkhronWorldThai: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+ArkhronWorldTibetan: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
+ArkhronWorldGeorgian: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/georgian)
+ArkhronWorldArmenian: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)
+ArkhronWorldEthiopic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ethiopic)
+ArkhronWorldJapanese: Copyright 2012 Google Inc. All Rights Reserved.
+ArkhronWorldChinese: Copyright 2012 Google Inc. All Rights Reserved.
+ArkhronWorldKorean: Copyright 2012 Google Inc. All Rights Reserved.
+ArkhronWorldGreek: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+ArkhronWorldCyrillic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

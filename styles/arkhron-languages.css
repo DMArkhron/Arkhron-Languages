@@ -321,3 +321,34 @@ span.arkh-journal, span.arkhron-journal, span.polyglot-journal { background-colo
 @media (prefers-reduced-motion: reduce) {
 	.arkh-switch, .arkh-switch::before, .arkh-picker-arrow { transition: none !important; }
 }
+
+/* Conjunto de idiomas: fantásticos ou do mundo real */
+.arkh-sets { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 12px 12px 0; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.arkhron-languages-config .arkh-sets button { height: 32px; padding: 0 6px; border-color: transparent; background: none; color: var(--muted); font-size: 13px; }
+.arkhron-languages-config .arkh-sets button[aria-pressed="true"] { border-color: var(--gold); background: #3a3228; color: var(--gold); }
+.arkh-config[data-set="fantasy"] :is([data-only="world"], [data-setting="everyoneDefault"]),
+.arkh-config[data-set="world"] :is([data-only="fantasy"], [data-setting="replaceLanguages"]) { display: none; }
+.arkh-side-list [data-only] h3 { margin-top: 12px; }
+.arkh-groups { display: flex; flex-direction: column; }
+.arkh-config[data-set="world"] [data-group="world"] { order: -1; }
+.arkh-tab .arkh-groups h4 { margin: 20px 0 8px; font-size: 15px; font-weight: 600; }
+
+/* Idiomas por personagem */
+.arkh-actor-line { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.arkh-actor-line[hidden], .arkh-actor-row[hidden] { display: none; }
+.arkh-actor-line strong { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.arkh-actor-line span { color: var(--muted); font-size: 13px; }
+.arkh-save-first { display: none; margin-top: 12px; color: var(--gold); }
+.arkh-config.switched .arkh-save-first { display: block; }
+.arkh-config.switched .arkh-tab[data-tab-id="actors"] > :is(input, .arkh-actor-lines) { display: none; }
+.arkhron-languages-config .arkh-config.arkh-actor { display: flex; flex-direction: column; }
+.arkh-actor > header { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 10px; }
+.arkh-actor-list { flex: 1; min-height: 0; padding: 0 16px 8px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.arkh-actor-row { display: flex; align-items: center; gap: 10px; min-height: 40px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.arkhron-languages-config .arkh-actor-row input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--gold); }
+.arkh-actor-row .arkh-lang-name { align-self: center; }
+.arkh-tag { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.arkh-actor-row .arkh-sample { flex: 0 1 130px; margin-left: auto; font-size: 11px; text-align: right; }
+.arkh-actor-row .arkh-sample.script { font-size: 16px; }
+.arkh-actor .arkh-footer { justify-content: flex-end; }
+.arkhron-actor-languages { min-width: 360px; }

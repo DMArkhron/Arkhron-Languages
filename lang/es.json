@@ -37,7 +37,8 @@
 				"alphabets": "Alfabetos",
 				"rules": "Reglas y magia",
 				"chat": "Chat",
-				"journal": "Diarios"
+				"journal": "Diarios",
+				"actors": "Personajes"
 			},
 			"customTitle": "Idiomas de tu mundo",
 			"customHint": "Aparecen en la ficha del personaje, en Idiomas del mundo, para que marques quién los habla.",
@@ -78,7 +79,12 @@
 				"gm": "El Director ve"
 			},
 			"journalBefore": "Grabado en la pared:",
-			"off": "Desactivado"
+			"off": "Desactivado",
+			"set": "Conjunto de idiomas",
+			"worldTitle": "Idiomas del mundo real",
+			"groupFantasy": "Alfabetos fantásticos",
+			"groupWorld": "Escrituras del mundo real",
+			"scriptNote": "El texto es inventado: se parece al idioma, pero no es una traducción."
 		},
 		"Settings": {
 			"defaultLanguage": {
@@ -160,6 +166,10 @@
 			"languageStat": {
 				"name": "Estadística adicional de idiomas",
 				"hint": "Opcional. Clave de una estadística adicional de Savage Worlds con los idiomas separados por comas. Las habilidades de idioma siguen contando."
+			},
+			"everyoneDefault": {
+				"name": "Todos hablan el idioma predeterminado",
+				"hint": "Con idiomas del mundo real, nadie necesita marcar el idioma predeterminado en la ficha."
 			}
 		},
 		"Tour": {
@@ -196,6 +206,27 @@
 			"sample": "El dragón ha despertado. ¡Huid!"
 		},
 		"T20LanguagesOff": "Arkhron - Languages: los idiomas están desactivados en la ficha de Tormenta20. Activa la opción Idiomas en la configuración del sistema para poder marcarlos.",
-		"TableLanguage": "Idioma de la mesa"
+		"TableLanguage": "Idioma de la mesa",
+		"Actor": {
+			"button": "Idiomas del personaje",
+			"hint": "Marca los idiomas que este personaje habla y entiende.",
+			"hintDefault": "Marca los idiomas que este personaje habla y entiende. Todos conocen ya {language}, el idioma predeterminado.",
+			"fromSheet": "en la ficha",
+			"none": "Ningún idioma marcado",
+			"edit": "Elegir",
+			"empty": "Todavía no hay personajes en este mundo.",
+			"search": "Buscar personaje",
+			"tabHint": "Marca quién habla qué. Funciona en cualquier sistema, aunque la ficha no tenga campo de idiomas. El mismo botón aparece en la parte superior de la ficha.",
+			"saveFirst": "Has cambiado el conjunto de idiomas. Guarda primero para marcar los personajes."
+		},
+		"Choose": {
+			"title": "¿Qué idiomas usa tu campaña?",
+			"text": "El módulo tiene dos conjuntos de idiomas. Elige el que encaje con tu ambientación.",
+			"fantasy": "Fantásticos",
+			"fantasyHint": "los idiomas de tu sistema de juego, escritos en runas y alfabetos antiguos.",
+			"world": "Mundo real",
+			"worldHint": "portugués, japonés, árabe, ruso y otros, cada uno con su escritura verdadera. Para campañas en el planeta Tierra, en cualquier sistema.",
+			"later": "Puedes cambiarlo después en la ventana de configuración del módulo."
+		}
 	}
 }

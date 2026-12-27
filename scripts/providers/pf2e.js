@@ -1,5 +1,4 @@
 import ConfigLanguageProvider, { toList } from "./templates/Config.js";
-import { getSetting } from "../constants.js";
 
 /**
  * Pathfinder 2e (sistema "pf2e"). Idiomas em actor.system.details.languages.value.
@@ -119,7 +118,7 @@ export default class pf2eLanguageProvider extends ConfigLanguageProvider {
 		const unavailable = new Set(this.#rarities?.unavailable ?? []);
 		const keys = toList(actor.system?.details?.languages?.value)
 			.map((key) => (key === "common" ? this.baseLanguage : key))
-			.filter((key) => !unavailable.has(key) && (!getSetting("replaceLanguages") || key in this.languages));
+			.filter((key) => !unavailable.has(key) && (!this.replacesSystem || key in this.languages));
 		return { keys, names: [] };
 	}
 

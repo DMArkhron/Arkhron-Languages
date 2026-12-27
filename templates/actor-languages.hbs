@@ -1,0 +1,19 @@
+<div class="arkh-config arkh-actor">
+	<header>
+		<p class="arkh-help">{{hint}}</p>
+		<input type="search" placeholder="{{localize "ARKHRON_LANG.Picker.search"}}" aria-label="{{localize "ARKHRON_LANG.Picker.search"}}" autocomplete="off">
+	</header>
+	<div class="arkh-actor-list">
+		{{#each languages}}
+		<label class="arkh-actor-row">
+			<input type="checkbox" data-lang="{{key}}" {{#if checked}}checked{{/if}} {{#if fromSheet}}disabled{{/if}}>
+			<span class="arkh-lang-name">{{label}}</span>
+			{{#if fromSheet}}<span class="arkh-tag">{{localize "ARKHRON_LANG.Actor.fromSheet"}}</span>{{/if}}
+			<bdi class="arkh-sample{{#if script}} script{{/if}}" style="{{style}}" aria-hidden="true">{{sample}}</bdi>
+		</label>
+		{{/each}}
+	</div>
+	<footer class="arkh-footer">
+		<button type="submit" class="arkh-save"><i class="fa-solid fa-floppy-disk" inert></i> {{localize "ARKHRON_LANG.Config.save"}}</button>
+	</footer>
+</div>

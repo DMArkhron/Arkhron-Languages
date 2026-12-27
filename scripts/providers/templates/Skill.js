@@ -65,6 +65,11 @@ export default class SkillLanguageProvider extends LanguageProvider {
 		return languages;
 	}
 
+	/** Com os idiomas reais ligados, sobram só os que não são reais, como "Aklo". */
+	getWorldExtras() {
+		return Object.fromEntries([...this.#found].filter(([, name]) => !LanguageProvider.findWorldLanguage(name)));
+	}
+
 	getKeptLanguages() {
 		return this.getSystemLanguages();
 	}
@@ -76,7 +81,7 @@ export default class SkillLanguageProvider extends LanguageProvider {
 		let changed = false;
 		const add = (name) => {
 			const key = slugify(name);
-			if (!key || key in this.languages || this.#found.has(key)) return;
+			if (!key || this.findLanguage(name) || this.#found.has(key)) return;
 			this.#found.set(key, name.charAt(0).toUpperCase() + name.slice(1));
 			changed = true;
 		};
@@ -85,8 +90,9 @@ export default class SkillLanguageProvider extends LanguageProvider {
 		return changed;
 	}
 
-	getStandardFont(key) {
-		return KNOWN_FONTS.find(([pattern]) => pattern.test(key))?.[1] ?? super.getStandardFont(key);
+	getStandardFont(key, set = this.isWorld ? "world" : "fantasy") {
+		if (set === "world") return super.getStandardFont(key, set);
+		return KNOWN_FONTS.find(([pattern]) => pattern.test(key))?.[1] ?? super.getStandardFont(key, set);
 	}
 
 	getUserLanguages(actor) {

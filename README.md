@@ -15,7 +15,9 @@ Use os idiomas das fichas para que uma conversa, um bilhete no diário ou uma fa
 - 🗨️ **Balões de fala** — O texto sobre os tokens também aparece em runas.
 - 📖 **Diários** — Marque um trecho em outro idioma pelo menu **Formato → Idiomas** do editor.
 - 🌍 **Idiomas do seu mundo** — Crie os seus, com alfabeto próprio. Em D&D 5e, Pathfinder e Tormenta20, eles aparecem na ficha.
-- 🔤 **30 alfabetos** — Troque o alfabeto de cada idioma vendo as runas, ou use as suas próprias fontes.
+- 🏯 **Idiomas do mundo real** — Para campanhas no planeta Terra, em qualquer sistema: 64 idiomas, como japonês, árabe, russo, hindi e coreano, cada um com sua escrita verdadeira.
+- 🧑‍🤝‍🧑 **Idiomas por personagem** — O Mestre marca quem fala o quê por um botão na ficha ou na aba **Personagens**, mesmo se o sistema não tiver campo de idiomas.
+- 🔤 **30 alfabetos fantásticos e 16 escritas reais** — Troque o alfabeto de cada idioma vendo as runas, ou use as suas próprias fontes.
 - 🧩 **Modo Cifra** — Cada letra vira sempre a mesma runa, e os jogadores podem decifrar.
 - 👁️ **Painel do Mestre** — Um ponto colorido por jogador mostra quem entende cada idioma.
 - 🌐 **Sete idiomas na interface** — Português, inglês, espanhol, russo, alemão, francês e italiano.
@@ -25,7 +27,7 @@ Use os idiomas das fichas para que uma conversa, um bilhete no diário ou uma fa
 | Requisito | Versão |
 | --- | --- |
 | Foundry VTT | V13 e V14 (faixa declarada no manifesto) |
-| Arkhron — Languages | 0.5.0 |
+| Arkhron — Languages | 0.6.0 |
 
 | Sistema | De onde vêm os idiomas |
 | --- | --- |
@@ -36,7 +38,7 @@ Use os idiomas das fichas para que uma conversa, um bilhete no diário ou uma fa
 | Call of Cthulhu 7e | Perícias de idioma, como Língua (Latim) |
 | Savage Worlds | Perícias de idioma, como Idioma (Élfico) |
 
-Em outros sistemas, o módulo tenta uma leitura genérica.
+Em outros sistemas, o módulo tenta uma leitura genérica. Se a ficha não tiver idiomas, use o botão **Idiomas do personagem**.
 
 ## 📦 Instalação
 
@@ -51,13 +53,14 @@ https://github.com/DMArkhron/Arkhron-Languages/releases/latest/download/module.j
 
 ### Instalação manual
 
-1. Baixe o [ZIP da versão 0.5.0](https://github.com/DMArkhron/Arkhron-Languages/releases/download/v0.5.0/module.zip).
+1. Baixe o [ZIP da versão 0.6.0](https://github.com/DMArkhron/Arkhron-Languages/releases/download/v0.6.0/module.zip).
 2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-languages`.
 3. Confira se o manifesto está em `Data/modules/arkhron-languages/module.json`.
 4. Abra o Foundry e ative o módulo no mundo.
 
 ## 🎮 Primeiros passos
 
+- Na primeira vez em cada mundo, o módulo pergunta ao Mestre se a campanha usa idiomas **fantásticos** ou do **mundo real**. Para trocar depois, use os dois botões no topo da aba **Idiomas** e salve.
 - Cada jogador precisa ter um personagem escolhido na **Configuração do Usuário**. É dessa ficha que saem os idiomas.
 - No chat, clique no seletor para escolher o idioma. O botão direito liga e desliga.
 - Com um token selecionado, valem os idiomas da ficha dele.
@@ -65,6 +68,7 @@ https://github.com/DMArkhron/Arkhron-Languages/releases/latest/download/module.j
 
 ## ⚠️ Avisos
 
+- Nos idiomas do mundo real, o texto embaralhado é inventado. Tem a cara do idioma, mas não é uma tradução.
 - Não use junto com o Polyglot: os dois alteram as mesmas mensagens.
 - O texto original é enviado a todos os jogadores e só fica escondido na tela. Alguém com conhecimento técnico consegue lê-lo pelo console do navegador.
 

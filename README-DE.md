@@ -9,6 +9,8 @@ Sprich Drakonisch, Elfisch oder die Sprachen deiner Welt. Wer die Sprache kennt,
 - Sprachauswahl im Chat, passend zum Bogen jedes Charakters.
 - Sprechblasen und Journalabschnitte in Runen.
 - Eigene Sprachen und 30 Alphabete, dazu eigene Schriftarten.
+- Sprachen der echten Welt für Kampagnen auf der Erde, in jedem System: 64 Sprachen wie Japanisch, Arabisch, Russisch, Hindi und Koreanisch, jede in ihrer echten Schrift. Der Text ist erfunden und keine Übersetzung.
+- Lege die Sprachen jedes Charakters über eine Schaltfläche auf dem Bogen oder im Reiter **Charaktere** fest, auch wenn das System kein Sprachfeld hat.
 - Chiffre-Modus, damit Spieler die Runen entziffern können.
 - Oberfläche in sieben Sprachen.
 

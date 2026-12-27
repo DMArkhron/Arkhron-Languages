@@ -10,6 +10,9 @@ export const JOURNAL_CLASS = "arkh-journal";
 /** Aceita também os trechos criados com o Polyglot, para não perder diários antigos. */
 export const JOURNAL_SELECTOR = "span.arkh-journal[data-language], span.arkhron-journal[data-language], span.polyglot-journal[data-language]";
 
+/** Flag do ator com os idiomas marcados pelo botão do módulo. Funciona em qualquer sistema. */
+export const ACTOR_FLAG = "languages";
+
 /** Modos de embaralhamento. Mesmos três modos do Polyglot. */
 export const RNG_MODES = {
 	default: "ARKHRON_LANG.Rng.default",

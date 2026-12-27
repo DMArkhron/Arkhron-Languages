@@ -19,8 +19,9 @@ const redraw = () => core()?.refresh({ force: true });
 /** Configurações mostradas em cada aba da janela, na ordem. */
 export const TABS = {
 	languages: [],
+	actors: [],
 	alphabets: ["RuneRegex", "exportFonts"],
-	rules: ["defaultLanguage", "minimumSkill", "languageStat", "replaceLanguages", "specialLanguage", "comprehendLanguages", "truespeech", "omniglot"],
+	rules: ["defaultLanguage", "everyoneDefault", "minimumSkill", "languageStat", "replaceLanguages", "specialLanguage", "comprehendLanguages", "truespeech", "omniglot"],
 	chat: ["enableChatFeatures", "displayTranslated", "hideTranslation", "runifyGM", "oocMode"],
 	journal: ["IgnoreJournalFontSize", "JournalHighlightColor", "JournalHighlight"]
 };
@@ -37,10 +38,14 @@ export function registerSettings() {
 
 	// Dados editados nas tabelas da janela.
 	addSetting("Languages", { type: Object, default: {}, onChange: reload });
+	addSetting("WorldLanguages", { type: Object, default: {}, onChange: reload });
 	addSetting("Fonts", { type: Object, default: {}, onChange: reload });
 	addSetting("customLanguageList", { type: Object, default: {}, requiresReload: true, onChange: reload });
 
 	// Idiomas
+	addSetting("languageSet", { type: String, default: "fantasy", requiresReload: true, onChange: reload });
+	addSetting("languageSetAsked", { type: Boolean, default: false });
+	addSetting("everyoneDefault", { type: Boolean, default: true, onChange: redraw });
 	addSetting("defaultLanguage", { type: String, default: "", onChange: reload });
 	addSetting("replaceLanguages", { type: Boolean, default: false, requiresReload: true, onChange: reload });
 	addSetting("omniglot", { type: String, default: "", requiresReload: true, onChange: reload });

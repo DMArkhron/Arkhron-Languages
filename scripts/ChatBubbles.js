@@ -14,7 +14,7 @@ export function registerChatBubbles(core) {
 			if (lang && core.shouldScramble(lang)) {
 				// A fonte vai no próprio texto: dois balões ao mesmo tempo podem usar alfabetos diferentes.
 				const style = core._getFontStyle(lang, { size: false }).replaceAll("\"", "'");
-				message = `<span class="arkh-bubble" style="${style}">${core.scrambleHTML(message, salt, lang)}</span>`;
+				message = `<span class="arkh-bubble" dir="${core.getDirection(lang)}" style="${style}">${core.scrambleHTML(message, salt, lang)}</span>`;
 			}
 		} catch (err) {
 			console.error(`${TITLE} | Falha ao embaralhar o balão de fala.`, err);

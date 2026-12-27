@@ -37,7 +37,8 @@
 				"alphabets": "Alphabets",
 				"rules": "Règles et magie",
 				"chat": "Chat",
-				"journal": "Journaux"
+				"journal": "Journaux",
+				"actors": "Personnages"
 			},
 			"customTitle": "Langues de votre monde",
 			"customHint": "Elles apparaissent sur la fiche du personnage, dans Langues du monde, pour indiquer qui les parle.",
@@ -78,7 +79,12 @@
 				"gm": "Le MJ voit"
 			},
 			"journalBefore": "Gravé sur le mur :",
-			"off": "Désactivé"
+			"off": "Désactivé",
+			"set": "Ensemble de langues",
+			"worldTitle": "Langues du monde réel",
+			"groupFantasy": "Alphabets fantastiques",
+			"groupWorld": "Écritures du monde réel",
+			"scriptNote": "Le texte est inventé : il ressemble à la langue, mais ce n’est pas une traduction."
 		},
 		"Settings": {
 			"defaultLanguage": {
@@ -160,6 +166,10 @@
 			"languageStat": {
 				"name": "Statistique supplémentaire de langues",
 				"hint": "Facultatif. Clé d'une statistique supplémentaire de Savage Worlds contenant les langues séparées par des virgules. Les compétences de langue comptent toujours."
+			},
+			"everyoneDefault": {
+				"name": "Tout le monde parle la langue par défaut",
+				"hint": "Avec les langues du monde réel, personne n’a besoin de cocher la langue par défaut sur sa fiche."
 			}
 		},
 		"Tour": {
@@ -196,6 +206,27 @@
 			"sample": "Le dragon s'est réveillé. Fuyez !"
 		},
 		"T20LanguagesOff": "Arkhron - Languages : les langues sont désactivées sur la fiche de Tormenta20. Activez l'option Langues dans les paramètres du système pour pouvoir les cocher.",
-		"TableLanguage": "Langue de la table"
+		"TableLanguage": "Langue de la table",
+		"Actor": {
+			"button": "Langues du personnage",
+			"hint": "Cochez les langues que ce personnage parle et comprend.",
+			"hintDefault": "Cochez les langues que ce personnage parle et comprend. Tout le monde connaît déjà la langue par défaut : {language}.",
+			"fromSheet": "sur la fiche",
+			"none": "Aucune langue cochée",
+			"edit": "Choisir",
+			"empty": "Il n’y a pas encore de personnages dans ce monde.",
+			"search": "Chercher un personnage",
+			"tabHint": "Indiquez qui parle quoi. Cela fonctionne avec tous les systèmes, même si la fiche n’a pas de champ de langues. Le même bouton apparaît en haut de la fiche.",
+			"saveFirst": "Vous avez changé d’ensemble de langues. Enregistrez d’abord pour régler les personnages."
+		},
+		"Choose": {
+			"title": "Quelles langues votre campagne utilise-t-elle ?",
+			"text": "Le module propose deux ensembles de langues. Choisissez celui qui convient à votre univers.",
+			"fantasy": "Fantastiques",
+			"fantasyHint": "les langues de votre système de jeu, écrites en runes et en alphabets anciens.",
+			"world": "Monde réel",
+			"worldHint": "portugais, japonais, arabe, russe et d’autres, chacune avec sa véritable écriture. Pour les campagnes sur Terre, avec tous les systèmes.",
+			"later": "Vous pourrez changer plus tard dans la fenêtre de configuration du module."
+		}
 	}
 }

@@ -1,11 +1,15 @@
 import { MODULE_ID, RNG_MODES, escapeHTML, getSetting, sampleText, setSetting, slugify } from "../constants.js";
 import { TABS } from "../settings.js";
-import { FONTS } from "../Fonts.js";
+import { FONTS, WORLD_FONTS } from "../Fonts.js";
+import { ActorLanguagesConfig } from "./ActorLanguages.js";
+import { SCRIPTS } from "../world/scripts.js";
+import { getInterfaceLanguage } from "./ChooseSet.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 const ICONS = {
 	languages: "fa-solid fa-globe",
+	actors: "fa-solid fa-users",
 	alphabets: "fa-solid fa-font",
 	rules: "fa-solid fa-wand-magic-sparkles",
 	chat: "fa-solid fa-comments",
@@ -22,6 +26,8 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 		position: { width: 960, height: 720 },
 		form: { handler: ArkhronLanguagesConfig.#onSubmit, closeOnSubmit: true },
 		actions: {
+			arkhSet: ArkhronLanguagesConfig.#onSet,
+			arkhActor: ArkhronLanguagesConfig.#onActor,
 			arkhTab: ArkhronLanguagesConfig.#onTab,
 			arkhAdd: ArkhronLanguagesConfig.#onAdd,
 			arkhRemove: ArkhronLanguagesConfig.#onRemove,
@@ -46,24 +52,39 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 	}
 
 	async _prepareContext() {
-		const { languages, fonts, getLabel } = this.#provider;
+		const { fonts } = this.#provider;
 		const fontNames = Object.keys(fonts).sort((a, b) => a.localeCompare(b));
-		const row = (key, { label, font, rng, custom }) => ({ key, label, font, rng, custom: !!custom, standard: this.#provider.getStandardFont(key) });
+		const row = (key, { label, font, rng, custom }, set) => ({
+			key, label, font, rng, set, custom: !!custom,
+			field: `${custom ? "custom" : set === "world" ? "world" : "languages"}.${key}`,
+			standard: this.#provider.getStandardFont(key, set)
+		});
 		const { omniglot, comprehendLanguages, truespeech } = game.arkhronLanguages;
-		const sorted = Object.entries(languages)
+		const list = (set) => Object.entries(this.#provider.buildLanguages(set).languages)
 			.filter(([key]) => ![omniglot, comprehendLanguages, truespeech].includes(key))
-			.map(([key, data]) => [key, { ...data, label: getLabel.call(this.#provider, key) }])
 			.sort(([, a], [, b]) => a.label.localeCompare(b.label, game.i18n.lang));
+		const [fantasy, world] = [list("fantasy"), list("world")];
+		const set = getSetting("languageSet");
+		const allFonts = fontNames.map((name, index) => ({ name, index, ...fonts[name] }));
 
 		return {
+			set,
+			sets: ["fantasy", "world"].map((id) => ({ id, label: `ARKHRON_LANG.Choose.${id}`, active: id === set })),
+			actors: game.actors.contents
+				.sort((a, b) => Number(b.hasPlayerOwner) - Number(a.hasPlayerOwner) || a.name.localeCompare(b.name, game.i18n.lang))
+				.map((actor) => ({ id: actor.id, name: actor.name, languages: listActorLanguages(actor) })),
 			customHint: this.#provider.customHint,
 			tabs: Object.keys(TABS).map((id) => ({ id, icon: ICONS[id], label: `ARKHRON_LANG.Config.tabs.${id}`, active: id === this.#tab })),
 			active: Object.fromEntries(Object.keys(TABS).map((id) => [id, id === this.#tab])),
 			settings: Object.fromEntries(Object.entries(TABS).map(([id, keys]) => [id, keys.map(prepareSetting).filter(Boolean)])),
-			system: sorted.filter(([, data]) => !data.custom).map(([key, data]) => row(key, data)),
-			custom: sorted.filter(([, data]) => data.custom).map(([key, data]) => row(key, data)),
+			system: fantasy.filter(([, data]) => !data.custom).map(([key, data]) => row(key, data, "fantasy")),
+			world: world.filter(([, data]) => !data.custom).map(([key, data]) => row(key, data, "world")),
+			custom: fantasy.filter(([, data]) => data.custom).map(([key, data]) => row(key, data)),
 			blank: row("__ID__", { label: "", font: this.#provider.defaultFont, rng: "default", custom: true }),
-			fonts: fontNames.map((name) => ({ name, ...fonts[name] })),
+			fontGroups: [
+				{ id: "fantasy", label: "ARKHRON_LANG.Config.groupFantasy", fonts: allFonts.filter(({ script }) => !script) },
+				{ id: "world", label: "ARKHRON_LANG.Config.groupWorld", fonts: allFonts.filter(({ script }) => script) }
+			],
 			modes: Object.entries(RNG_MODES).map(([value, label]) => ({ value, label, hint: `ARKHRON_LANG.Config.modeHint.${value}` })),
 			viewers: ["knows", "unknown", "gm"].map((id) => ({ id, label: `ARKHRON_LANG.Config.viewers.${id}` }))
 		};
@@ -84,7 +105,7 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 		for (const button of root.querySelectorAll("[data-font]")) this.#paint(button, button.dataset.font, "abcdefg");
 		for (const row of root.querySelectorAll(".arkh-font")) this.#paint(row, row.dataset.fontRow, "abcdefghijklmnop", 1.4);
 		for (const row of this.#rows) this.#paintRow(row);
-		this.#select(this.#rows.find((row) => row.dataset.key === "draconic") ?? this.#rows[0] ?? null);
+		this.#select(this.#getExample());
 		this.#updateUsed();
 		this.#updatePreviews();
 	}
@@ -93,6 +114,23 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 
 	get #rows() {
 		return [...this.element.querySelectorAll("[data-row]")];
+	}
+
+	/** Conjunto escolhido na janela, mesmo antes de salvar. */
+	get #set() {
+		return this.element.querySelector(".arkh-config").dataset.set;
+	}
+
+	/** Linhas do conjunto aberto: os idiomas próprios valem nos dois. */
+	get #visibleRows() {
+		return this.#rows.filter((row) => !row.dataset.set || row.dataset.set === this.#set);
+	}
+
+	/** Idioma usado nos exemplos. */
+	#getExample() {
+		const rows = this.#visibleRows;
+		const wanted = this.#set === "world" ? "japanese" : "draconic";
+		return rows.find((row) => row.dataset.key === wanted) ?? rows[0] ?? null;
 	}
 
 	#field(row, name) {
@@ -104,12 +142,13 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 	}
 
 	/** Escreve uma amostra. O tamanho segue o de cada alfabeto, para todos ficarem com altura parecida. */
-	#paint(container, name, text, scale = 1) {
+	#paint(container, name, text, scale = 1, lang = "") {
 		const font = this.#font(name);
 		const sample = container.querySelector(".arkh-sample");
-		sample.style.fontFamily = `"${font.fontFamily}"`;
-		sample.style.fontSize = `${(Number(font.fontSize) || 100) * 0.11 * scale}px`;
-		sample.textContent = sampleText(text, font);
+		sample.style.fontFamily = familyOf(font);
+		// Letras de verdade ocupam menos altura que as runas.
+		sample.style.fontSize = `${(Number(font.fontSize) || 100) * (font.script ? 0.16 : 0.11) * scale}px`;
+		sample.textContent = game.arkhronLanguages.getSample(lang, name, text);
 	}
 
 	#paintRow(row) {
@@ -119,7 +158,7 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 		const shown = label || game.i18n.localize("ARKHRON_LANG.Config.unnamed");
 		row.querySelector(".arkh-lang-name").textContent = shown;
 		row.querySelector(".arkh-lang-meta").textContent = mode === "default" ? font : `${font}, ${game.i18n.localize(RNG_MODES[mode]).toLowerCase()}`;
-		this.#paint(row, font, shown);
+		this.#paint(row, font, shown, 1, row.dataset.key);
 	}
 
 	#select(row) {
@@ -149,9 +188,11 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 		detail.querySelector("[data-action=arkhStandard]").disabled = font === row.dataset.standard && mode === "default";
 		const stage = detail.querySelector("[data-stage]");
 		const data = this.#font(font);
-		stage.style.fontFamily = `"${data.fontFamily}"`;
-		stage.style.fontSize = `${Math.min((Number(data.fontSize) || 100) * 0.17, 60)}px`;
-		stage.textContent = game.arkhronLanguages.previewText(detail.querySelector("[data-phrase]").value, data, mode);
+		stage.style.fontFamily = familyOf(data);
+		stage.style.fontSize = `${Math.min((Number(data.fontSize) || 100) * (data.script ? 0.28 : 0.17), 60)}px`;
+		stage.dir = SCRIPTS[data.script]?.dir ?? "ltr";
+		stage.textContent = game.arkhronLanguages.previewText(detail.querySelector("[data-phrase]").value, data, mode, row.dataset.key);
+		detail.querySelector("[data-script-note]").hidden = !data.script;
 	}
 
 	/** Altera o idioma aberto e redesenha só o que depende dele. */
@@ -167,7 +208,7 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 	/** Em Alfabetos, mostra quais idiomas usam cada um. */
 	#updateUsed() {
 		const used = {};
-		for (const row of this.#rows) (used[this.#field(row, "font").value] ??= []).push(row.querySelector(".arkh-lang-name").textContent);
+		for (const row of this.#visibleRows) (used[this.#field(row, "font").value] ??= []).push(row.querySelector(".arkh-lang-name").textContent);
 		for (const row of this.element.querySelectorAll(".arkh-font")) {
 			row.querySelector("[data-used]").textContent = (used[row.dataset.fontRow] ?? []).join(", ");
 		}
@@ -180,9 +221,10 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 			return input?.type === "checkbox" ? input.checked : input?.value;
 		};
 		const phrase = game.i18n.localize("ARKHRON_LANG.Config.phrase");
-		const lang = this.#rows.find((row) => row.dataset.key === "draconic") ?? this.#rows[0];
+		const lang = this.#getExample();
 		const font = this.#font(lang ? this.#field(lang, "font").value : "");
-		const runes = game.arkhronLanguages.previewText(phrase, font, "default");
+		const runes = game.arkhronLanguages.previewText(phrase, font, "default", lang?.dataset.key);
+		const dir = SCRIPTS[font.script]?.dir ?? "ltr";
 		const both = value("displayTranslated");
 		const hidden = value("hideTranslation");
 		const scrambleGM = value("runifyGM");
@@ -197,7 +239,8 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 			const runesEl = card.querySelector("[data-runes]");
 			runesEl.hidden = !state.runes;
 			runesEl.textContent = runes;
-			runesEl.style.fontFamily = `"${font.fontFamily}"`;
+			runesEl.dir = dir;
+			runesEl.style.fontFamily = familyOf(font);
 			runesEl.style.fontSize = `${font.fontSize}%`;
 			const text = card.querySelector("[data-text]");
 			text.hidden = !state.text;
@@ -208,7 +251,8 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 		}
 		const journal = this.element.querySelector("[data-journal-runes]");
 		journal.textContent = runes;
-		journal.style.fontFamily = `"${font.fontFamily}"`;
+		journal.dir = dir;
+		journal.style.fontFamily = familyOf(font);
 		journal.style.fontSize = value("IgnoreJournalFontSize") ? "" : `${font.fontSize}%`;
 		const mark = `color-mix(in srgb, ${value("JournalHighlightColor")} ${Number(value("JournalHighlight")) || 0}%, transparent)`;
 		for (const el of this.element.querySelectorAll(".arkh-mark")) el.style.backgroundColor = mark;
@@ -238,7 +282,8 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 		if (target.matches("[data-size]")) {
 			const row = target.closest(".arkh-font");
 			row.querySelector("output").textContent = `${target.value}%`;
-			row.querySelector(".arkh-sample").style.fontSize = `${target.value * 0.11 * 1.4}px`;
+			const script = this.#font(row.dataset.fontRow).script;
+			row.querySelector(".arkh-sample").style.fontSize = `${target.value * (script ? 0.16 : 0.11) * 1.4}px`;
 		}
 		this.#updatePreviews();
 		this.#setDirty();
@@ -250,6 +295,35 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 		this.#tab = target.dataset.tabId;
 		for (const el of this.element.querySelectorAll("[data-tab-id]")) el.classList.toggle("active", el.dataset.tabId === this.#tab);
 		this.#updatePreviews();
+	}
+
+	/** Troca entre idiomas fantásticos e reais. Só vale depois de salvar. */
+	static #onSet(event, target) {
+		const set = target.dataset.setId;
+		if (set === this.#set) return;
+		const root = this.element.querySelector(".arkh-config");
+		root.dataset.set = set;
+		root.classList.toggle("switched", set !== getSetting("languageSet"));
+		root.querySelector("[name='settings.languageSet']").value = set;
+		for (const button of root.querySelectorAll("[data-set-id]")) button.setAttribute("aria-pressed", String(button.dataset.setId === set));
+		// Sem idioma padrão, a campanha no planeta Terra começa no idioma da interface do Mestre.
+		const standard = root.querySelector("[name='settings.defaultLanguage']");
+		if (set === "world" && !standard.value) standard.value = getInterfaceLanguage();
+		else if (set === "fantasy" && !getSetting("defaultLanguage") && standard.value === getInterfaceLanguage()) standard.value = "";
+		this.#select(this.#getExample());
+		this.#updateUsed();
+		this.#updatePreviews();
+		this.#setDirty();
+	}
+
+	static #onActor(event, target) {
+		const row = target.closest(".arkh-actor-line");
+		const actor = game.actors.get(row.dataset.actorId);
+		if (!actor) return;
+		const onSave = () => {
+			row.querySelector("[data-actor-languages]").textContent = listActorLanguages(actor);
+		};
+		new ActorLanguagesConfig({ actor, onSave }).render({ force: true });
 	}
 
 	static #onSelect(event, target) {
@@ -301,6 +375,7 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 		});
 		if (!confirmed) return;
 		await setSetting("Languages", {});
+		await setSetting("WorldLanguages", {});
 		await setSetting("Fonts", {});
 		for (const key of Object.values(TABS).flat()) {
 			const data = game.settings.settings.get(`${MODULE_ID}.${key}`);
@@ -315,7 +390,8 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 
 		// Idiomas próprios. A chave antiga é mantida ao renomear, para as fichas não perderem o idioma.
 		const custom = {};
-		const reserved = new Set(Object.entries(this.#provider.languages).filter(([, l]) => !l.custom).map(([key]) => key));
+		const set = data.settings?.languageSet ?? getSetting("languageSet");
+		const reserved = new Set(Object.entries(this.#provider.buildLanguages(set).languages).filter(([, l]) => !l.custom).map(([key]) => key));
 		for (const [id, { label, font, rng }] of Object.entries(data.custom ?? {})) {
 			const name = String(label ?? "").trim();
 			const key = /^new\d+$/.test(id) ? slugify(name) : id;
@@ -327,16 +403,20 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 			custom[key] = { label: name, font, rng };
 		}
 
-		const languages = {};
-		for (const [key, { font, rng }] of Object.entries(data.languages ?? {})) {
-			// Guarda só o que difere do padrão: atualizações futuras do módulo continuam valendo.
-			const standard = this.#provider.getStandardFont(key);
-			if (font !== standard || rng !== "default") languages[key] = { font, rng };
-		}
+		// Guarda só o que difere do padrão: atualizações futuras do módulo continuam valendo.
+		const collect = (rows = {}, setting, id) => {
+			const result = Object.fromEntries(Object.entries(getSetting(setting) ?? {}).filter(([key]) => !(key in rows)));
+			for (const [key, { font, rng }] of Object.entries(rows)) {
+				if (font !== this.#provider.getStandardFont(key, id) || rng !== "default") result[key] = { font, rng };
+			}
+			return result;
+		};
+		const languages = collect(data.languages, "Languages", "fantasy");
+		const worldLanguages = collect(data.world, "WorldLanguages", "world");
 
 		const fonts = {};
 		for (const { name, fontSize, alphabeticOnly, logographical } of Object.values(data.fonts ?? {})) {
-			const base = FONTS[name] ?? { fontSize: 100 };
+			const base = FONTS[name] ?? WORLD_FONTS[name] ?? { fontSize: 100 };
 			const next = {
 				fontSize: Math.min(Math.max(Number(fontSize) || base.fontSize, 50), 400),
 				alphabeticOnly: !!alphabeticOnly,
@@ -346,7 +426,7 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 			if (!same) fonts[name] = next;
 		}
 
-		const updates = { Languages: languages, Fonts: fonts, customLanguageList: custom, ...(data.settings ?? {}) };
+		const updates = { Languages: languages, WorldLanguages: worldLanguages, Fonts: fonts, customLanguageList: custom, ...(data.settings ?? {}) };
 		let needsReload = false;
 		for (const [key, value] of Object.entries(updates)) {
 			const setting = game.settings.settings.get(`${MODULE_ID}.${key}`);
@@ -360,6 +440,23 @@ export class ArkhronLanguagesConfig extends HandlebarsApplicationMixin(Applicati
 	}
 }
 
+/** Família de fonte de um alfabeto. O latino usa a letra da própria janela. */
+function familyOf({ fontFamily }) {
+	return fontFamily === "inherit" ? "" : `"${fontFamily}"`;
+}
+
+/** Idiomas de um ator, por extenso, para a aba Personagens. */
+function listActorLanguages(actor) {
+	const core = game.arkhronLanguages;
+	const names = [...core.getActorLanguages(actor)[0]].map((key) => core.provider.getLabel(key)).sort((a, b) => a.localeCompare(b, game.i18n.lang));
+	return names.join(", ") || game.i18n.localize("ARKHRON_LANG.Actor.none");
+}
+
+function getBaseLabel() {
+	const { provider } = game.arkhronLanguages;
+	return provider.getLabel(provider.isWorld ? "english" : provider.baseLanguage);
+}
+
 function prepareSetting(key) {
 	const data = game.settings.settings.get(`${MODULE_ID}.${key}`);
 	if (!data) return null;
@@ -371,7 +468,7 @@ function prepareSetting(key) {
 		value,
 		// Em branco, mostra o que vale: o idioma padrão do sistema ou "Desligado".
 		placeholder: ["defaultLanguage", "specialLanguage"].includes(key)
-			? game.arkhronLanguages.provider.getLabel(game.arkhronLanguages.provider.baseLanguage)
+			? getBaseLabel()
 			: game.i18n.localize("ARKHRON_LANG.Config.off"),
 		range: data.range,
 		isColor: !!data.isColor,

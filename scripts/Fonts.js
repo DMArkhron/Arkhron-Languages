@@ -44,6 +44,29 @@ export const FONTS = {
 	"Ugaritic": { fontFamily: "ArkhronUgaritic", fontSize: 200, file: "ArkhronUgaritic.woff2", alphabeticOnly: true }
 };
 
+/**
+ * Escritas do mundo real. script: regra em world/scripts.js. O texto sai com as letras verdadeiras da escrita.
+ * O latino usa a própria fonte do chat.
+ */
+export const WORLD_FONTS = {
+	"Latin": { fontFamily: "inherit", fontSize: 100, script: "latin" },
+	"Cyrillic": { fontFamily: "ArkhronWorldCyrillic", fontSize: 100, script: "cyrillic", file: "ArkhronWorldCyrillic.woff2" },
+	"Greek": { fontFamily: "ArkhronWorldGreek", fontSize: 100, script: "greek", file: "ArkhronWorldGreek.woff2" },
+	"Arabic": { fontFamily: "ArkhronWorldArabic", fontSize: 110, script: "arabic", file: "ArkhronWorldArabic.woff2" },
+	"Hebrew": { fontFamily: "ArkhronWorldHebrew", fontSize: 100, script: "hebrew", file: "ArkhronWorldHebrew.woff2" },
+	"Devanagari": { fontFamily: "ArkhronWorldDevanagari", fontSize: 110, script: "devanagari", file: "ArkhronWorldDevanagari.woff2" },
+	"Bengali": { fontFamily: "ArkhronWorldBengali", fontSize: 110, script: "bengali", file: "ArkhronWorldBengali.woff2" },
+	"Tamil": { fontFamily: "ArkhronWorldTamil", fontSize: 100, script: "tamil", file: "ArkhronWorldTamil.woff2" },
+	"Thai": { fontFamily: "ArkhronWorldThai", fontSize: 100, script: "thai", file: "ArkhronWorldThai.woff2" },
+	"Tibetan": { fontFamily: "ArkhronWorldTibetan", fontSize: 110, script: "tibetan", file: "ArkhronWorldTibetan.woff2" },
+	"Georgian": { fontFamily: "ArkhronWorldGeorgian", fontSize: 100, script: "georgian", file: "ArkhronWorldGeorgian.woff2" },
+	"Armenian": { fontFamily: "ArkhronWorldArmenian", fontSize: 100, script: "armenian", file: "ArkhronWorldArmenian.woff2" },
+	"Ethiopic": { fontFamily: "ArkhronWorldEthiopic", fontSize: 100, script: "ethiopic", file: "ArkhronWorldEthiopic.woff2" },
+	"Japanese": { fontFamily: "ArkhronWorldJapanese", fontSize: 100, script: "japanese", file: "ArkhronWorldJapanese.woff2" },
+	"Chinese": { fontFamily: "ArkhronWorldChinese", fontSize: 100, script: "chinese", file: "ArkhronWorldChinese.woff2" },
+	"Korean": { fontFamily: "ArkhronWorldKorean", fontSize: 100, script: "korean", file: "ArkhronWorldKorean.woff2" }
+};
+
 /** Alfabetos das versões até a 0.4.0 => substituto atual. Mantém as escolhas já salvas no mundo. */
 export const FONT_ALIASES = {
 	"Ar Ciela": "Linear A",
@@ -91,7 +114,7 @@ export const FONT_ALIASES = {
 
 /** Definições no formato do Foundry, para usar os alfabetos em desenhos e no editor. */
 export function getFontDefinitions() {
-	return Object.fromEntries(Object.values(FONTS).map(({ fontFamily, file }) => [fontFamily, {
+	return Object.fromEntries(Object.values({ ...FONTS, ...WORLD_FONTS }).filter(({ file }) => file).map(({ fontFamily, file }) => [fontFamily, {
 		editor: true,
 		fonts: [{ urls: [`modules/${MODULE_ID}/fonts/${file}`] }]
 	}]));

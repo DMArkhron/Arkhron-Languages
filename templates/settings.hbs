@@ -12,10 +12,10 @@
 </div>
 {{/inline}}
 {{#*inline "arkhLanguage"}}
-<div class="arkh-lang{{#if custom}} custom{{/if}}" data-row data-key="{{key}}" data-standard="{{standard}}">
+<div class="arkh-lang{{#if custom}} custom{{/if}}" data-row data-key="{{key}}" data-set="{{set}}" data-standard="{{standard}}">
 	{{#if custom}}<input type="hidden" name="custom.{{key}}.label" value="{{label}}" data-field="label">{{/if}}
-	<input type="hidden" name="{{#if custom}}custom{{else}}languages{{/if}}.{{key}}.font" value="{{font}}" data-field="font">
-	<input type="hidden" name="{{#if custom}}custom{{else}}languages{{/if}}.{{key}}.rng" value="{{rng}}" data-field="rng">
+	<input type="hidden" name="{{field}}.font" value="{{font}}" data-field="font">
+	<input type="hidden" name="{{field}}.rng" value="{{rng}}" data-field="rng">
 	<button type="button" class="arkh-lang-button" data-action="arkhSelect">
 		<span class="arkh-lang-name">{{label}}</span>
 		<span class="arkh-lang-meta">{{font}}</span>
@@ -23,7 +23,8 @@
 	</button>
 </div>
 {{/inline}}
-<div class="arkh-config">
+<div class="arkh-config" data-set="{{set}}">
+	<input type="hidden" name="settings.languageSet" value="{{set}}">
 	<nav class="arkh-nav">
 		{{#each tabs}}
 		<button type="button" data-action="arkhTab" data-tab-id="{{id}}" class="{{#if active}}active{{/if}}"><i class="{{icon}} fa-fw" inert></i><span>{{localize label}}</span></button>
@@ -32,6 +33,9 @@
 
 	<section class="arkh-tab arkh-split {{#if active.languages}}active{{/if}}" data-tab-id="languages">
 		<div class="arkh-side">
+			<div class="arkh-sets" role="group" aria-label="{{localize "ARKHRON_LANG.Config.set"}}">
+				{{#each sets}}<button type="button" data-action="arkhSet" data-set-id="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">{{localize label}}</button>{{/each}}
+			</div>
 			<div class="arkh-side-tools">
 				<input type="search" data-filter=".arkh-lang" placeholder="{{localize "ARKHRON_LANG.Picker.search"}}" aria-label="{{localize "ARKHRON_LANG.Picker.search"}}" autocomplete="off">
 				<button type="button" class="arkh-add" data-action="arkhAdd"><i class="fa-solid fa-plus" inert></i> {{localize "ARKHRON_LANG.Config.new"}}</button>
@@ -40,8 +44,8 @@
 				<h3>{{localize "ARKHRON_LANG.Config.customTitle"}}</h3>
 				<div data-custom>{{#each custom}}{{> arkhLanguage}}{{/each}}</div>
 				<p class="arkh-empty">{{localize "ARKHRON_LANG.Config.customEmpty"}}</p>
-				<h3>{{localize "ARKHRON_LANG.Config.systemTitle"}}</h3>
-				{{#each system}}{{> arkhLanguage}}{{/each}}
+				<div data-only="fantasy"><h3>{{localize "ARKHRON_LANG.Config.systemTitle"}}</h3>{{#each system}}{{> arkhLanguage}}{{/each}}</div>
+				<div data-only="world"><h3>{{localize "ARKHRON_LANG.Config.worldTitle"}}</h3>{{#each world}}{{> arkhLanguage}}{{/each}}</div>
 			</div>
 		</div>
 		<div class="arkh-detail" data-detail>
@@ -56,14 +60,31 @@
 				<div class="arkh-stage-runes" data-stage aria-hidden="true"></div>
 				<input type="text" data-phrase value="{{localize "ARKHRON_LANG.Config.phrase"}}" aria-label="{{localize "ARKHRON_LANG.Config.try"}}" data-tooltip="{{localize "ARKHRON_LANG.Config.try"}}">
 			</div>
+			<p class="arkh-help" data-script-note>{{localize "ARKHRON_LANG.Config.scriptNote"}}</p>
 			<h4>{{localize "ARKHRON_LANG.Config.mode"}}</h4>
 			<div class="arkh-modes">
 				{{#each modes}}<button type="button" data-action="arkhMode" data-mode="{{value}}"><strong>{{localize label}}</strong><span>{{localize hint}}</span></button>{{/each}}
 			</div>
-			<h4>{{localize "ARKHRON_LANG.Config.alphabet"}}</h4>
+			<div class="arkh-groups">
+			{{#each fontGroups}}
+			<div data-group="{{id}}"><h4>{{localize label}}</h4>
 			<div class="arkh-alphabets">
 				{{#each fonts}}<button type="button" data-action="arkhFont" data-font="{{name}}"><span class="arkh-sample" aria-hidden="true"></span><span class="arkh-alphabet-name">{{name}}</span></button>{{/each}}
+			</div></div>
+			{{/each}}
 			</div>
+		</div>
+	</section>
+
+	<section class="arkh-tab {{#if active.actors}}active{{/if}}" data-tab-id="actors">
+		<p class="arkh-help">{{localize "ARKHRON_LANG.Actor.tabHint"}}</p>
+		<p class="arkh-save-first">{{localize "ARKHRON_LANG.Actor.saveFirst"}}</p>
+		<input type="search" data-filter=".arkh-actor-line" placeholder="{{localize "ARKHRON_LANG.Actor.search"}}" aria-label="{{localize "ARKHRON_LANG.Actor.search"}}" autocomplete="off">
+		<div class="arkh-actor-lines">
+			{{#each actors}}
+			<div class="arkh-actor-line" data-actor-id="{{id}}"><strong>{{name}}</strong><span data-actor-languages>{{languages}}</span><button type="button" data-action="arkhActor">{{localize "ARKHRON_LANG.Actor.edit"}}</button></div>
+			{{else}}<p class="arkh-empty">{{localize "ARKHRON_LANG.Actor.empty"}}</p>
+			{{/each}}
 		</div>
 	</section>
 
@@ -72,19 +93,27 @@
 		<h3>{{localize "ARKHRON_LANG.Config.fontsTitle"}}</h3>
 		<p class="arkh-help">{{localize "ARKHRON_LANG.Config.fontsHint"}}</p>
 		<input type="search" data-filter=".arkh-font" placeholder="{{localize "ARKHRON_LANG.Config.searchFont"}}" aria-label="{{localize "ARKHRON_LANG.Config.searchFont"}}" autocomplete="off">
+		<div class="arkh-groups">
+		{{#each fontGroups}}
+		<div data-group="{{id}}"><h4>{{localize label}}</h4>
 		{{#each fonts}}
 		<div class="arkh-font" data-font-row="{{name}}">
-			<input type="hidden" name="fonts.f{{@index}}.name" value="{{name}}">
+			<input type="hidden" name="fonts.f{{index}}.name" value="{{name}}">
 			<div class="arkh-font-id"><strong>{{name}}</strong><span data-used></span></div>
 			<div class="arkh-sample" aria-hidden="true"></div>
 			<div class="arkh-font-controls">
-				<input type="range" min="50" max="400" step="10" name="fonts.f{{@index}}.fontSize" value="{{fontSize}}" data-size aria-label="{{localize "ARKHRON_LANG.Config.size"}}">
+				<input type="range" min="50" max="400" step="10" name="fonts.f{{index}}.fontSize" value="{{fontSize}}" data-size aria-label="{{localize "ARKHRON_LANG.Config.size"}}">
 				<output>{{fontSize}}%</output>
-				<label><input type="checkbox" name="fonts.f{{@index}}.alphabeticOnly" {{#if alphabeticOnly}}checked{{/if}}> {{localize "ARKHRON_LANG.Config.alphabetic"}}</label>
-				<label><input type="checkbox" name="fonts.f{{@index}}.logographical" {{#if logographical}}checked{{/if}}> {{localize "ARKHRON_LANG.Config.logographic"}}</label>
+				{{#unless script}}
+				<label><input type="checkbox" name="fonts.f{{index}}.alphabeticOnly" {{#if alphabeticOnly}}checked{{/if}}> {{localize "ARKHRON_LANG.Config.alphabetic"}}</label>
+				<label><input type="checkbox" name="fonts.f{{index}}.logographical" {{#if logographical}}checked{{/if}}> {{localize "ARKHRON_LANG.Config.logographic"}}</label>
+				{{/unless}}
 			</div>
 		</div>
 		{{/each}}
+		</div>
+		{{/each}}
+		</div>
 	</section>
 
 	<section class="arkh-tab {{#if active.rules}}active{{/if}}" data-tab-id="rules">

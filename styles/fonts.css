@@ -29,3 +29,20 @@
 @font-face { font-family: "ArkhronShavian"; src: url("../fonts/ArkhronShavian.woff2"); font-display: block; }
 @font-face { font-family: "Tengwar"; src: url("../fonts/Tengwar.ttf"); font-display: block; }
 @font-face { font-family: "ArkhronUgaritic"; src: url("../fonts/ArkhronUgaritic.woff2"); font-display: block; }
+
+/* Escritas do mundo real. */
+@font-face { font-family: "ArkhronWorldCyrillic"; src: url("../fonts/ArkhronWorldCyrillic.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldGreek"; src: url("../fonts/ArkhronWorldGreek.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldArabic"; src: url("../fonts/ArkhronWorldArabic.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldHebrew"; src: url("../fonts/ArkhronWorldHebrew.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldDevanagari"; src: url("../fonts/ArkhronWorldDevanagari.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldBengali"; src: url("../fonts/ArkhronWorldBengali.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldTamil"; src: url("../fonts/ArkhronWorldTamil.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldThai"; src: url("../fonts/ArkhronWorldThai.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldTibetan"; src: url("../fonts/ArkhronWorldTibetan.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldGeorgian"; src: url("../fonts/ArkhronWorldGeorgian.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldArmenian"; src: url("../fonts/ArkhronWorldArmenian.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldEthiopic"; src: url("../fonts/ArkhronWorldEthiopic.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldJapanese"; src: url("../fonts/ArkhronWorldJapanese.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldChinese"; src: url("../fonts/ArkhronWorldChinese.woff2"); font-display: block; }
+@font-face { font-family: "ArkhronWorldKorean"; src: url("../fonts/ArkhronWorldKorean.woff2"); font-display: block; }

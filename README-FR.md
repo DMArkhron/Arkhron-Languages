@@ -9,6 +9,8 @@ Parlez draconique, elfique ou les langues de votre monde. Ceux qui connaissent l
 - Sélecteur de langue dans le chat, selon la fiche de chaque personnage.
 - Bulles et passages de journaux en runes.
 - Vos propres langues et 30 alphabets, plus vos propres polices.
+- Langues du monde réel pour les campagnes sur Terre, avec tous les systèmes : 64 langues comme le japonais, l'arabe, le russe, le hindi et le coréen, chacune avec sa véritable écriture. Le texte est inventé, ce n'est pas une traduction.
+- Choisissez les langues de chaque personnage avec un bouton sur la fiche ou dans l'onglet **Personnages**, même si le système n'a pas de champ de langues.
 - Mode Chiffré, pour que les joueurs déchiffrent les runes.
 - Interface en sept langues.
 
